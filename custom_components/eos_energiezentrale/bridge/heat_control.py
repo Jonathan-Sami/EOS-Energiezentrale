@@ -15,8 +15,9 @@ _LOGGER = logging.getLogger(__name__)
 
 
 def plan_data(solution):
-    """The per-hour dict of a solution, from the native or the prediction part."""
-    for part in ('solution', 'prediction'):
+    """The per-hour plan dict. The heat pump run hours live in the prediction part; the
+    solution part only carries the committed battery operations, so prediction wins."""
+    for part in ('prediction', 'solution'):
         data = ((solution or {}).get(part) or {}).get('data')
         if isinstance(data, dict) and data:
             return data

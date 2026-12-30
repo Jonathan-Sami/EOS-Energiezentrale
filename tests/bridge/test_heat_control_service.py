@@ -73,7 +73,8 @@ class HeatControlServiceCase(unittest.IsolatedAsyncioTestCase):
         await control._apply(control.config())
         self.assertEqual(len(coordinator.hass.calls), 1)
 
-    def test_plan_data_prefers_the_solution_and_falls_back_to_the_prediction(self):
+    def test_plan_data_prefers_the_prediction_where_the_heat_plan_lives(self):
+        self.assertEqual(plan_data({'prediction': {'data': {'y': 2}},
+                                    'solution': {'data': {'x': 1}}}), {'y': 2})
         self.assertEqual(plan_data({'solution': {'data': {'x': 1}}}), {'x': 1})
-        self.assertEqual(plan_data({'prediction': {'data': {'y': 2}}}), {'y': 2})
         self.assertEqual(plan_data({}), {})
