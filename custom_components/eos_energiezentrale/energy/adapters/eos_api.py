@@ -413,6 +413,27 @@ class EOS:
                    'dtypes': {}, 'tz': 'UTC', 'datetime_columns': []}
         request(self.url + '/v1/measurement/dataframe', method='PUT', payload=payload, discard=True)
 
+    def set_price_import(self, import_json):
+        """Keep the price series of the user's sensor as the import of EOS (tariff 'sensor').
+
+        Returns True when EOS holds a new series; the provider switches to ElecPriceImport,
+        whose prices are gross — fees and taxes are already in them.
+        """
+        self.writable()
+        with self._configuration_lock:
+            configuration = request(self.url + '/v1/config')
+            current = ((configuration.get('elecprice') or {}).get('elecpriceimport') or {}).get('import_json')
+            if current == import_json:
+                return False
+            request(self.url + '/v1/config', method='PUT',
+                    payload={'elecprice': {'provider': 'ElecPriceImport',
+                                           'elecpriceimport': {'import_json': import_json}}})
+            returned = request(self.url + '/v1/config')
+            if ((returned.get('elecprice') or {}).get('elecpriceimport') or {}).get('import_json') != import_json:
+                raise BackendError('EOS did not keep the price import', reason='price_import_unconfirmed')
+            request(self.url + '/v1/config/file', method='PUT')
+            return True
+
     def set_battery_limits(self, resource, minimum, maximum, capacity_wh=None, charge_w=None, discharge_w=None):
         self.writable()
         if (type(minimum) is not int or type(maximum) is not int

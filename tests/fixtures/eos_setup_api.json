@@ -599,6 +599,10 @@
           "elecpricefixed": {
             "$ref": "#/components/schemas/ElecPriceFixedCommonSettings-Input"
           },
+          "elecpriceimport": {
+            "$ref": "#/components/schemas/ElecPriceImportCommonSettings",
+            "description": "Electricity price import provider settings."
+          },
           "energycharts": {
             "$ref": "#/components/schemas/ElecPriceEnergyChartsCommonSettings"
           },
@@ -944,6 +948,48 @@
         "type": "object",
         "title": "FeedInTariffSMARDCommonSettings",
         "description": "Settings for SMARD feed-in prices shared with ``elecprice.smard``."
+      },
+      "ElecPriceImportCommonSettings": {
+        "properties": {
+          "import_file_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "format": "path"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Import File Path",
+            "description": "Path to the file to import elecprice data from.",
+            "examples": [
+              null,
+              "/path/to/prices.json"
+            ]
+          },
+          "import_json": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Import Json",
+            "description": "JSON string, dictionary of electricity price forecast value lists.",
+            "examples": [
+              "{\"elecprice_marketprice_wh\": [0.0003384, 0.0003318, 0.0003284]}"
+            ]
+          }
+        },
+        "type": "object",
+        "title": "ElecPriceImportCommonSettings",
+        "description": "Common settings for elecprice data import from file or JSON String."
       }
     }
   }

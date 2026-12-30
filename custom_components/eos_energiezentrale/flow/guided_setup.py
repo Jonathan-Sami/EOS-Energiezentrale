@@ -25,6 +25,7 @@ from homeassistant.helpers import selector
 from ..bridge.configuration import APPLIANCE, ENTRY_VERSION, GUIDED_TARIFF, STORAGE, VEHICLE, options_from
 from ..energy.control.appliances import validate as validate_appliance
 from ..energy.eos import guided
+from ..energy.eos.price_import import feed_from_state
 from ..energy.sdk.failures import BackendError
 from .plugin_forms import FoldedSchema, needed
 from .subentry_flows import ApplianceFlow, StorageFlow, VehicleFlow, number, option_texts
@@ -45,7 +46,7 @@ DEFAULT_ZONE, DEFAULT_VAT = 'DE-LU', 19
 ADVANCED = 'advanced'
 MARKET = 'market'
 
-TARIFF_KINDS = ('fixed', 'dynamic', 'tibber', 'timed')
+TARIFF_KINDS = ('fixed', 'dynamic', 'sensor', 'tibber', 'timed')
 FEEDIN_KINDS = ('fixed', 'market', 'none')
 FEEDIN_SOURCES = ('energycharts', 'smard')
 TIMED_CHOICES = ('custom', 'later')
@@ -55,6 +56,7 @@ STORED_ANSWERS = ('tariff', 'feedin', 'grid_fee')
 GRID_FEE_MODULES = ('none', 'modul1', 'modul2', 'modul3')
 # EOS price provider of each kind of tariff; stored answers count while EOS still has that provider.
 PROVIDER_KINDS = {'ElecPriceFixed': ('fixed', 'timed'), 'ElecPriceTibber': ('tibber',),
+                  'ElecPriceImport': ('sensor',),
                   **{name: ('dynamic',) for name in guided.MARKET_PRICE_PROVIDERS}}
 # EOS feed-in providers of the direct marketing page, and the source each one is shown as.
 FEEDIN_MARKET = {'FeedInTariffEnergyCharts': 'energycharts', 'FeedInTariffSMARD': 'smard'}
@@ -172,7 +174,9 @@ def tariff_text(language, answers, price_provider=None):
     texts = {**_translations('en')['selector']['summary_text']['options'],
              **_translations(language).get('selector', {}).get('summary_text', {}).get('options', {})}
     tariff, feedin = answers['tariff'], answers['feedin']
-    if tariff['kind'] == 'timed':
+    if tariff['kind'] == 'sensor':
+        price = texts['tariff_sensor'].format(entity=tariff.get('entity', ''))
+    elif tariff['kind'] == 'timed':
         windows = ', '.join(texts['window'].format(start=row['start'][:5], end=row['end'][:5], price=f"{row['price_ct']:g}")
                             for row in tariff['windows'])
         price = texts['tariff_timed'].format(price=f"{tariff['default_ct']:g}", windows=windows)
@@ -310,6 +314,8 @@ class GuidedSetupMixin:
                                     description_placeholders={'planes': note.format(planes=so_far)})
 
     tibber_token = ''
+    # The first price series of a sensor tariff, read on its page; never stored in the entry.
+    price_seed = ''
     token_stored = False
     # The price providers EOS lists and has now: what an exchange price is written with (``guided.market_provider``).
     price_sources = {}
@@ -320,6 +326,7 @@ class GuidedSetupMixin:
         self.price_sources = {key: (loaded or {}).get(key) for key in ('providers', 'current_providers')}
         self.token_stored = bool((loaded or {}).get('tibber_token_stored'))
         self.tibber_token = ''
+        self.price_seed = ''
         self.own_inverters = {}
 
     def exchange_provider(self):
@@ -328,8 +335,9 @@ class GuidedSetupMixin:
         return guided.market_provider(self.price_sources, tariff.get('bidding_zone')) if tariff['kind'] == 'dynamic' else None
 
     def run_answers(self):
-        """The answers for EOS, with a newly entered Tibber token."""
-        return {**self.answers, 'tibber_token': self.tibber_token, 'own_inverters': self.own_inverters}
+        """The answers for EOS, with a newly entered Tibber token and the seed of a sensor tariff."""
+        return {**self.answers, 'tibber_token': self.tibber_token, 'price_import_json': self.price_seed,
+                'own_inverters': self.own_inverters}
 
     def stored_tariff(self):
         """Tariff answers to keep in the entry; no token."""
@@ -406,6 +414,40 @@ class GuidedSetupMixin:
                     selector.SelectSelector(selector.SelectSelectorConfig(options=list(guided.BIDDING_ZONES))),
                 vol.Required('vat_percent', default=tariff.get('vat_percent', COUNTRY_VAT.get(country, DEFAULT_VAT))):
                     number(0, 30, 0.1, '%')}), {'collapsed': True})}))
+
+    async def async_step_tariff_sensor(self, user_input=None):
+        """The user's own price sensor: Home Assistant reads it, EOS gets its prices as import.
+
+        The sensor holds the gross price per hour (grid fee, levies and taxes included) —
+        what a flat surcharge on the exchange price cannot express, e.g. a time-variable fee.
+        """
+        tariff = self.answers['tariff'] if self.answers['tariff']['kind'] == 'sensor' else {}
+        errors = {}
+        if user_input is not None:
+            entity = str(user_input.get('entity') or '').strip()
+            attribute = str(user_input.get('attribute') or '').strip()
+            state = self.hass.states.get(entity) if entity else None
+            feed = feed_from_state(dict(state.attributes) if state is not None else {}, attribute or None)
+            if state is None:
+                errors['entity'] = 'price_sensor_missing'
+            elif feed is None:
+                errors['entity'] = 'price_sensor_empty'
+            else:
+                # The first series goes to EOS right away, so its first plan already has prices.
+                self.price_seed = feed['import_json']
+                self.answers['tariff'] = {'kind': 'sensor', 'entity': entity,
+                                          **({'attribute': attribute} if attribute else {})}
+                return await self.after_price()
+        given = user_input or {}
+        return self.async_show_form(step_id='tariff_sensor', last_step=False, errors=errors,
+                                    data_schema=FoldedSchema({
+                                        vol.Required('entity', default=given.get('entity') or tariff.get('entity')):
+                                            selector.EntitySelector(selector.EntitySelectorConfig(domain='sensor')),
+                                        vol.Optional('attribute',
+                                                     default=given.get('attribute') or tariff.get('attribute') or ''):
+                                            selector.TextSelector()}),
+                                    description_placeholders={
+                                        'current': await self.current_note('tariff_kind', self.answers['tariff']['kind'])})
 
     async def async_step_tariff_tibber(self, user_input=None):
         """Tibber: EOS reads the prices with the token; it goes to EOS only, never into Home Assistant."""

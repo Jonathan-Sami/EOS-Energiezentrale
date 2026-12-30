@@ -245,7 +245,7 @@ def grid_fee_values(grid):
 def grid_fee_active(answers):
     """Whether the time-variable grid fee changes the prices EOS plans with."""
     grid = answers.get('grid_fee') or {}
-    return grid.get('module') == 'modul3' and not grid.get('later') and answers['tariff']['kind'] not in ('tibber', CURRENT)
+    return grid.get('module') == 'modul3' and not grid.get('later') and answers['tariff']['kind'] not in ('tibber', 'sensor', CURRENT)
 
 
 def grid_fee_patch(answers):
@@ -313,6 +313,11 @@ def fill_draft(loaded, answers):
         # Tibber's price already holds taxes, levies and grid fees.
         draft.update(price_provider='ElecPriceTibber', fee_ct=0, vat_percent=0,
                      tibber_token=answers.get('tibber_token') or '', tibber_home_id=tariff.get('home_id') or '')
+    elif tariff['kind'] == 'sensor':
+        # The sensor's price is gross like Tibber's; the bridge keeps the import current.
+        draft.update(price_provider='ElecPriceImport', fee_ct=0, vat_percent=0)
+        if answers.get('price_import_json'):
+            draft['price_import_json'] = answers['price_import_json']
     else:
         # An exchange price EOS already has from another source (residual load, SMARD, Akkudoktor) stays that source;
         # a new one is the residual-load forecast for DE-LU (``market_provider``).

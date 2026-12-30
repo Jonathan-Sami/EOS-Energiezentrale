@@ -637,3 +637,28 @@ def test_the_interval_leaves_time_for_the_next_plan_before_the_current_one_ends(
     assert setup.preview(values, HARDWARE)['changes']
     with pytest.raises(BackendError):
         setup.preview({**values, 'interval_seconds': 3600}, HARDWARE)
+
+
+def test_a_price_sensor_gets_its_first_series_as_import_and_no_fees(setup_backend):
+    """The sensor tariff writes the gross series into ElecPriceImport; fees and VAT stay zero."""
+    setup, backend = setup_backend
+    values = draft(setup)
+    values.update(price_provider='ElecPriceImport', fee_ct=0, vat_percent=0,
+                  price_import_json='{"elecprice_marketprice_wh": [0.00031]}')
+    preview = setup.preview(values, HARDWARE)
+    assert setup.apply(preview['token'], HARDWARE)['ok']
+    assert backend.current['elecprice']['provider'] == 'ElecPriceImport'
+    assert backend.current['elecprice']['elecpriceimport']['import_json'] == '{"elecprice_marketprice_wh": [0.00031]}'
+    fee = backend.current['elecfee']['elecfeefixed']
+    assert fee['consumption_amt_kwh']['windows'][0]['value'] == 0
+    assert fee['consumption_percent_amt']['windows'][0]['value'] == 0
+
+
+def test_a_price_sensor_without_a_first_series_only_switches_the_provider(setup_backend):
+    setup, backend = setup_backend
+    values = draft(setup)
+    values.update(price_provider='ElecPriceImport', fee_ct=0, vat_percent=0)
+    preview = setup.preview(values, HARDWARE)
+    assert setup.apply(preview['token'], HARDWARE)['ok']
+    assert backend.current['elecprice']['provider'] == 'ElecPriceImport'
+    assert 'elecpriceimport' not in backend.current['elecprice']

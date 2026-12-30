@@ -26,7 +26,7 @@ PROVIDERS = {
     # EOS weather provider ids carry no 'Weather' prefix (provider_id() of the EOS classes).
     'weather': ('ClearOutside', 'BrightSky', 'OpenMeteo'),
     'elecprice': ('ElecPriceEnergyCharts', 'ElecPriceAkkudoktor', 'ElecPriceSMARD', 'ElecPriceResidualLoad', 'ElecPriceFixed',
-                  'ElecPriceTibber'),
+                  'ElecPriceTibber', 'ElecPriceImport'),
     'load': ('LoadAkkudoktor',),
 }
 # Feed-in: a fixed tariff, or the exchange price for direct marketing.
@@ -35,7 +35,8 @@ BIDDING_ZONES = ('DE-LU', 'AT', 'CH', 'FR', 'NL', 'BE', 'DK1', 'DK2', 'PL', 'CZ'
 # The SMARD regions the residual-load price works with (it fills gaps of SMARD from Energy-Charts for DE-LU).
 SMARD_REGIONS = ('DE', 'DE-LU')
 # Draft fields an older panel does not send; build() writes them only when given.
-OPTIONAL_FIELDS = {'feedin_bidding_zone', 'feedin_fee_ct', 'direct_marketing', 'tibber_token', 'tibber_home_id', 'fee_zones'}
+OPTIONAL_FIELDS = {'feedin_bidding_zone', 'feedin_fee_ct', 'direct_marketing', 'tibber_token', 'tibber_home_id', 'fee_zones',
+                   'price_import_json'}
 # EOS masks secrets in every configuration response (server/rest/secrets.py).
 MASK = '***'
 SECRET_NAMES = {'token', 'access_token', 'api_key', 'apikey', 'password', 'passwd', 'secret'}
@@ -507,6 +508,10 @@ class EOSSetup:
             if d['price_provider'] == 'ElecPriceFixed':
                 patch['elecprice']['elecpricefixed'] = {'elecprice_marketprice_amt_kwh': price_windows(d['price_zones'])}
                 fee, vat = 0, 0  # The entered fixed price is already gross.
+            elif d['price_provider'] == 'ElecPriceImport' and d.get('price_import_json'):
+                # The first series of the user's sensor; the bridge keeps it current from now on.
+                patch['elecprice']['elecpriceimport'] = {'import_json': d['price_import_json']}
+                fee, vat = 0, 0  # The imported price is already gross.
             else:
                 fee, vat = numeric(d['fee_ct'], 0, 1000, 'fee_ct') / 100, numeric(d['vat_percent'], 0, 100, 'vat_percent')
                 if d['price_provider'] in ('ElecPriceEnergyCharts', 'ElecPriceResidualLoad'):

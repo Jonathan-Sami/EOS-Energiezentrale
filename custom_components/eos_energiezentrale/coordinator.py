@@ -23,6 +23,7 @@ from .bridge.profiles import ProfileService
 from .bridge.history import HistoryService
 from .bridge.measurement_check import MeasurementCheck
 from .bridge.overview import OverviewService
+from .bridge.price_feed import PriceFeed
 from .bridge.weather_forecast import WeatherForecast
 from .bridge.write_monitor import WriteMonitorService
 from .energy.accounting.report_values import current_day_values
@@ -61,6 +62,7 @@ class EnergyCoordinator(DataUpdateCoordinator):
         self.eos_sync = EOSSync(self)
         self.commissioning = Commissioning(self)
         self.accounting = AccountingService(self)
+        self.price_feed = PriceFeed(self)
         self.overview = OverviewService(self)
         self.history = HistoryService(self)
         self.measurement_check = MeasurementCheck(self)
@@ -222,6 +224,7 @@ class EnergyCoordinator(DataUpdateCoordinator):
             except (OSError, ValueError) as error:
                 raise UpdateFailed("Local controller unavailable") from error
             self.accounting.schedule_refresh()
+            self.price_feed.schedule()
             self.overview.schedule_tile_refresh()
             self.eos_sync.schedule()
             self.appliances.schedule()

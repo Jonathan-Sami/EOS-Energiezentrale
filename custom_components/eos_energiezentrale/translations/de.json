@@ -3093,6 +3093,18 @@
           "state_ready": "Mit Komma getrennt, z. B. ready.",
           "state_running": "Mit Komma getrennt, z. B. run, delayedstart."
         }
+      },
+      "tariff_sensor": {
+        "title": "Eigener Preissensor",
+        "description": "Home Assistant liest die Preise von einem Sensor, den du auswählst, und gibt sie unverändert an EOS weiter — mit Netzentgelt, Abgaben und Steuern. Nimm das, wenn dein Endpreis sich stündlich ändert und ein pauschaler Aufschlag nicht passt.",
+        "data": {
+          "entity": "Preissensor",
+          "attribute": "Attribut mit den Stundenpreisen"
+        },
+        "data_description": {
+          "entity": "Der Sensor enthält den Bruttopreis pro kWh; sein Attribut (Standard: prices) ordnet jede Stunde ihrem Preis zu.",
+          "attribute": "Meist „prices“ — leer lassen, um den Standard zu nutzen."
+        }
       }
     },
     "error": {
@@ -3195,7 +3207,9 @@
       "device_configured": "Das gefundene Gerät ist schon eingerichtet. Du findest es auf der Integrationsseite. Willst du ein weiteres hinzufügen, trage seine Adresse ein.",
       "wallbox_shared": "Diese Wallbox ist schon bei „{other}“ eingetragen. Jede Wallbox gehört nur zu einem E-Auto. Ändere die Felder oder wähle unten, wie es weitergehen soll.",
       "wallbox_shared_advanced": "Ein Wert unter „Erweitert“ gehört schon zur Wallbox von „{other}“. Jede Wallbox gehört nur zu einem E-Auto. Ändere ihn dort oder wähle unten, wie es weitergehen soll.",
-      "phases_or_no_switching": "Ohne Phasen-Entität bitte „Phasenumschaltung nutzen“ ausschalten. Die Wallbox lädt dann dreiphasig, bei einem einphasigen Fahrzeug einphasig."
+      "phases_or_no_switching": "Ohne Phasen-Entität bitte „Phasenumschaltung nutzen“ ausschalten. Die Wallbox lädt dann dreiphasig, bei einem einphasigen Fahrzeug einphasig.",
+      "price_sensor_missing": "Diesen Sensor gibt es in Home Assistant nicht.",
+      "price_sensor_empty": "Dieser Sensor hat gerade keine Stundenpreise (Attribut „prices“). Versuch es erneut, sobald er sie gemeldet hat."
     },
     "abort": {
       "already_configured": "Bereits eingerichtet",
@@ -3580,6 +3594,18 @@
           "tariff": "Strompreis und Einspeisung",
           "result_failed": "Zurück"
         }
+      },
+      "tariff_sensor": {
+        "title": "Eigener Preissensor",
+        "description": "Home Assistant liest die Preise von einem Sensor, den du auswählst, und gibt sie unverändert an EOS weiter — mit Netzentgelt, Abgaben und Steuern. Nimm das, wenn dein Endpreis sich stündlich ändert und ein pauschaler Aufschlag nicht passt.",
+        "data": {
+          "entity": "Preissensor",
+          "attribute": "Attribut mit den Stundenpreisen"
+        },
+        "data_description": {
+          "entity": "Der Sensor enthält den Bruttopreis pro kWh; sein Attribut (Standard: prices) ordnet jede Stunde ihrem Preis zu.",
+          "attribute": "Meist „prices“ — leer lassen, um den Standard zu nutzen."
+        }
       }
     },
     "error": {
@@ -3645,7 +3671,9 @@
       "fee_needed": "Bitte den Aufschlag eintragen. Er steht im Vertrag oder Preisblatt deines Anbieters.",
       "feedin_price_needed": "Bitte die Vergütung je kWh eintragen, z. B. 8,03. Bekommst du nichts, wähle „Keine Vergütung“.",
       "pick_choice": "Bitte einen Eintrag aus der Liste wählen.",
-      "st_needed": "Bitte den Normaltarif (ST) eintragen. Er steht im Preisblatt deines Netzbetreibers."
+      "st_needed": "Bitte den Normaltarif (ST) eintragen. Er steht im Preisblatt deines Netzbetreibers.",
+      "price_sensor_missing": "Diesen Sensor gibt es in Home Assistant nicht.",
+      "price_sensor_empty": "Dieser Sensor hat gerade keine Stundenpreise (Attribut „prices“). Versuch es erneut, sobald er sie gemeldet hat."
     },
     "abort": {
       "not_loaded": "Die Integration läuft gerade nicht.",
@@ -4303,6 +4331,7 @@
       "options": {
         "fixed": "Festpreis – immer derselbe Preis",
         "dynamic": "Börsenpreis – ändert sich stündlich (z. B. aWATTar, rabot, Ostrom)",
+        "sensor": "Eigener Preissensor – ein Sensor in Home Assistant liefert den Preis",
         "tibber": "Tibber",
         "timed": "Feste Preise je nach Uhrzeit (z. B. Nachtstrom, Octopus Go)",
         "current": "So lassen, wie es in EOS eingestellt ist"
@@ -4376,6 +4405,7 @@
         "tariff_fixed": "Festpreis, {price} ct/kWh",
         "tariff_dynamic": "Börsenpreis {zone} plus {fee} ct/kWh und {vat} % Mehrwertsteuer",
         "tariff_dynamic_forecast": "Börsenpreis {zone} mit Preisprognose bis 5 Tage, plus {fee} ct/kWh und {vat} % Mehrwertsteuer",
+        "tariff_sensor": "Eigener Sensor: {entity}",
         "tariff_tibber": "Tibber (Preise mit allen Steuern und Abgaben)",
         "tariff_timed": "Zeitvariabel: {price} ct/kWh, {windows}",
         "tariff_current": "Wie in EOS eingestellt ({provider}), bleibt unverändert",

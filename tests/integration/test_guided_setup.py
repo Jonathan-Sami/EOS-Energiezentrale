@@ -1666,7 +1666,7 @@ class Tariffs(GuidedSetup):
         result = await self.site()
         result = await self.step(result, {'kwp': 8.5, 'direction': 'south', 'tilt': 35, 'more': False})
         result = await self.through_devices(result)
-        self.assertEqual(form_fields(result)['kind'][1].config['options'], ['fixed', 'dynamic', 'tibber', 'timed'])
+        self.assertEqual(form_fields(result)['kind'][1].config['options'], ['fixed', 'dynamic', 'sensor', 'tibber', 'timed'])
         return result
 
     async def test_tibber_asks_for_the_token_in_a_password_field_and_never_stores_it(self):
@@ -1692,6 +1692,31 @@ class Tariffs(GuidedSetup):
         self.assertEqual(entry.data['guided_tariff']['tariff'], {'kind': 'tibber', 'home_id': ''})
         # The control reads no tariff answers.
         self.assertNotIn('guided_tariff', entry_options(entry))
+
+    async def test_the_own_price_sensor_is_checked_on_its_page_and_seeds_the_import(self):
+        """The sensor page demands a sensor with hourly prices and gives EOS the first series right away."""
+        from datetime import datetime, timedelta
+        self.backend.current['elecprice'] = {'provider': 'ElecPriceFixed'}
+        start = datetime.now().astimezone().replace(minute=0, second=0, microsecond=0)
+        raw = {(start + timedelta(hours=index)).isoformat(): 0.31 + index / 1000 for index in range(30)}
+        self.hass.states.async_set('sensor.strompreis_gesamt', '0.31', {'prices': raw, 'unit_of_measurement': '€/kWh'})
+        self.hass.states.async_set('sensor.ohne_preise', '0.31', {})
+        result = await self.step(await self.until_tariff(), {'kind': 'sensor'})
+        result = await self.step(result, {'entity': 'sensor.fehlt'})
+        self.assertEqual(result['errors'], {'entity': 'price_sensor_missing'})
+        result = await self.step(result, {'entity': 'sensor.ohne_preise'})
+        self.assertEqual(result['errors'], {'entity': 'price_sensor_empty'})
+        result = await self.step(result, {'entity': 'sensor.strompreis_gesamt'})
+        result = await self.step(result, {'next_step_id': 'grid_fee_none'})
+        result = await self.step(result, {'kind': 'none'})
+        result = await self.apply(result)
+        self.assertEqual(self.backend.current['elecprice']['provider'], 'ElecPriceImport')
+        seeded = json.loads(self.backend.current['elecprice']['elecpriceimport']['import_json'])
+        self.assertEqual(len(seeded['elecprice_marketprice_wh']), 30)
+        self.assertEqual(self.backend.current['elecfee']['elecfeefixed']['consumption_percent_amt']['windows'][0]['value'], 0)
+        result = await self.step(result, {})
+        entry = self.created_entry()
+        self.assertEqual(entry.data['guided_tariff']['tariff'], {'kind': 'sensor', 'entity': 'sensor.strompreis_gesamt'})
 
     async def test_own_time_windows_are_checked_on_the_page(self):
         result = await self.step(await self.until_tariff(), {'kind': 'timed'})
@@ -2096,3 +2121,16 @@ class ClearedOptions(HomeAssistantCase):
                 self.assertEqual(result['type'], 'create_entry')
                 values = {**entry_options(self.entry), **result['data']}
                 self.assertEqual((values['influx_password'], values['influx_password_env']), expected)
+
+
+def test_a_price_sensor_tariff_switches_eos_to_the_import_without_fees_or_grid_fee():
+    answers = {'latitude': 48.1, 'longitude': 11.6, 'planes': [],
+               'tariff': {'kind': 'sensor', 'entity': 'sensor.strompreis_gesamt'},
+               'feedin': {'kind': 'none'},
+               'grid_fee': {'module': 'modul3', 'ht_ct': 5, 'st_ct': 5, 'nt_ct': 5},
+               'price_import_json': '{"a": 1}'}
+    draft = guided.fill_draft({'draft': {'inverter_power_w': 10000}, 'providers': {}}, answers)
+    assert (draft['price_provider'], draft['fee_ct'], draft['vat_percent']) == ('ElecPriceImport', 0, 0)
+    assert draft['price_import_json'] == '{"a": 1}'
+    # The gross sensor price already holds the grid fee: Modul 3 must not be folded in on top.
+    assert 'fee_zones' not in draft

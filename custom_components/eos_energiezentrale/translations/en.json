@@ -3093,6 +3093,18 @@
           "state_ready": "Separated by commas, e.g. ready.",
           "state_running": "Separated by commas, e.g. run, delayedstart."
         }
+      },
+      "tariff_sensor": {
+        "title": "Your own price sensor",
+        "description": "Home Assistant reads the prices from a sensor you choose and gives them to EOS as they are — with grid fee, levies and taxes. Take this when your final price changes every hour and a flat surcharge would not fit.",
+        "data": {
+          "entity": "Price sensor",
+          "attribute": "Attribute with the hourly prices"
+        },
+        "data_description": {
+          "entity": "The sensor holds the gross price per kWh; its attribute (default: prices) gives each hour its price.",
+          "attribute": "Usually \"prices\" — leave it empty to use that."
+        }
       }
     },
     "error": {
@@ -3195,7 +3207,9 @@
       "device_configured": "The device found is already set up. You find it on the integration page. To add another one, enter its address.",
       "wallbox_shared": "This wallbox is already set up for “{other}”. A wallbox belongs to one electric car only. Change the fields or choose below how to continue.",
       "wallbox_shared_advanced": "A value under \"Advanced\" already belongs to the wallbox of “{other}”. A wallbox belongs to one electric car only. Change it there or choose below how to continue.",
-      "phases_or_no_switching": "Without a phase entity, please turn off \"Use phase switching\". The wallbox then charges on three phases, or on one for a single-phase vehicle."
+      "phases_or_no_switching": "Without a phase entity, please turn off \"Use phase switching\". The wallbox then charges on three phases, or on one for a single-phase vehicle.",
+      "price_sensor_missing": "This sensor does not exist in Home Assistant.",
+      "price_sensor_empty": "This sensor has no hourly prices right now (attribute \"prices\"). Try again once it has reported them."
     },
     "abort": {
       "already_configured": "Already configured",
@@ -3580,6 +3594,18 @@
           "tariff": "Electricity price and feed-in",
           "result_failed": "Back"
         }
+      },
+      "tariff_sensor": {
+        "title": "Your own price sensor",
+        "description": "Home Assistant reads the prices from a sensor you choose and gives them to EOS as they are — with grid fee, levies and taxes. Take this when your final price changes every hour and a flat surcharge would not fit.",
+        "data": {
+          "entity": "Price sensor",
+          "attribute": "Attribute with the hourly prices"
+        },
+        "data_description": {
+          "entity": "The sensor holds the gross price per kWh; its attribute (default: prices) gives each hour its price.",
+          "attribute": "Usually \"prices\" — leave it empty to use that."
+        }
       }
     },
     "error": {
@@ -3645,7 +3671,9 @@
       "fee_needed": "Please enter the surcharge. It is in the contract or price sheet of your supplier.",
       "feedin_price_needed": "Please enter the payment per kWh, e.g. 8.03. If you get nothing, choose \"No payment\".",
       "pick_choice": "Please pick an entry from the list.",
-      "st_needed": "Please enter the standard tariff (ST). It is in the price sheet of your grid operator."
+      "st_needed": "Please enter the standard tariff (ST). It is in the price sheet of your grid operator.",
+      "price_sensor_missing": "This sensor does not exist in Home Assistant.",
+      "price_sensor_empty": "This sensor has no hourly prices right now (attribute \"prices\"). Try again once it has reported them."
     },
     "abort": {
       "not_loaded": "The integration is not running right now.",
@@ -4303,6 +4331,7 @@
       "options": {
         "fixed": "Fixed price – always the same price",
         "dynamic": "Exchange price – changes every hour (e.g. aWATTar, rabot, Ostrom)",
+        "sensor": "Own price sensor – a Home Assistant sensor gives the price",
         "tibber": "Tibber",
         "timed": "Fixed prices by time of day (e.g. night rate, Octopus Go)",
         "current": "Leave as set in EOS"
@@ -4376,6 +4405,7 @@
         "tariff_fixed": "Fixed price, {price} ct/kWh",
         "tariff_dynamic": "Exchange price {zone} plus {fee} ct/kWh and {vat} % VAT",
         "tariff_dynamic_forecast": "Exchange price {zone} with a price forecast up to 5 days, plus {fee} ct/kWh and {vat} % VAT",
+        "tariff_sensor": "Own sensor: {entity}",
         "tariff_tibber": "Tibber (prices with all taxes and levies)",
         "tariff_timed": "Time of use: {price} ct/kWh, {windows}",
         "tariff_current": "As set in EOS ({provider}), stays unchanged",
