@@ -313,6 +313,18 @@
           "result_failed": "Atrás"
         }
       },
+      "tariff_sensor": {
+        "title": "Sensor de precio propio",
+        "description": "Home Assistant lee los precios de un sensor que eliges y los pasa a EOS tal cual — con tarifa de red, impuestos y tasas. Úsalo cuando tu precio final cambia cada hora y un recargo fijo no encaja.",
+        "data": {
+          "entity": "Sensor de precio",
+          "attribute": "Atributo con los precios por hora"
+        },
+        "data_description": {
+          "entity": "El sensor contiene el precio bruto por kWh; su atributo (por defecto: prices) asigna a cada hora su precio.",
+          "attribute": "Normalmente «prices» — déjalo vacío para usar el valor por defecto."
+        }
+      },
       "storage_user": {
         "title": "¿De qué fabricante es tu batería?",
         "description": "Elige el fabricante. Si no aparece, toma «Otro fabricante»; EOS lee entonces la batería a través de Home Assistant.",
@@ -432,7 +444,11 @@
           "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
           "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
           "block_discharge_with": "Bloquear la descarga con",
-          "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+          "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+          "fernsteuerung": "Control remoto (interruptor)",
+          "leistung": "Consigna del control remoto (W)",
+          "max_charge_w": "Potencia máxima de carga (W)",
+          "max_discharge_w": "Potencia máxima de descarga (W)"
         },
         "data_description": {
           "grid_source": "Actívalo solo si este equipo lee el contador de la acometida.",
@@ -511,7 +527,11 @@
           "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
           "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
           "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+          "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+          "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+          "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+          "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
         },
         "sections": {
           "advanced": {
@@ -598,7 +618,11 @@
               "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
               "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
               "block_discharge_with": "Bloquear la descarga con",
-              "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+              "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+              "fernsteuerung": "Control remoto (interruptor)",
+              "leistung": "Consigna del control remoto (W)",
+              "max_charge_w": "Potencia máxima de carga (W)",
+              "max_discharge_w": "Potencia máxima de descarga (W)"
             },
             "data_description": {
               "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -681,7 +705,11 @@
               "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
               "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
               "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+              "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+              "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+              "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+              "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
             }
           },
           "inverter_values": {
@@ -798,7 +826,11 @@
           "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
           "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
           "block_discharge_with": "Bloquear la descarga con",
-          "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+          "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+          "fernsteuerung": "Control remoto (interruptor)",
+          "leistung": "Consigna del control remoto (W)",
+          "max_charge_w": "Potencia máxima de carga (W)",
+          "max_discharge_w": "Potencia máxima de descarga (W)"
         },
         "data_description": {
           "ac_pv_input_enabled": "Activado si un inversor FV está en la entrada de red.",
@@ -876,7 +908,11 @@
           "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
           "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
           "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+          "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+          "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+          "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+          "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
         },
         "sections": {
           "advanced": {
@@ -963,7 +999,11 @@
               "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
               "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
               "block_discharge_with": "Bloquear la descarga con",
-              "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+              "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+              "fernsteuerung": "Control remoto (interruptor)",
+              "leistung": "Consigna del control remoto (W)",
+              "max_charge_w": "Potencia máxima de carga (W)",
+              "max_discharge_w": "Potencia máxima de descarga (W)"
             },
             "data_description": {
               "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -1046,7 +1086,11 @@
               "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
               "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
               "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+              "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+              "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+              "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+              "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
             }
           }
         }
@@ -1130,7 +1174,11 @@
           "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
           "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
           "block_discharge_with": "Bloquear la descarga con",
-          "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+          "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+          "fernsteuerung": "Control remoto (interruptor)",
+          "leistung": "Consigna del control remoto (W)",
+          "max_charge_w": "Potencia máxima de carga (W)",
+          "max_discharge_w": "Potencia máxima de descarga (W)"
         },
         "data_description": {
           "ac_pv_input_enabled": "Activado si un inversor FV está en la entrada de red.",
@@ -1208,7 +1256,11 @@
           "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
           "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
           "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+          "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+          "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+          "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+          "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
         },
         "sections": {
           "advanced": {
@@ -1295,7 +1347,11 @@
               "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
               "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
               "block_discharge_with": "Bloquear la descarga con",
-              "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+              "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+              "fernsteuerung": "Control remoto (interruptor)",
+              "leistung": "Consigna del control remoto (W)",
+              "max_charge_w": "Potencia máxima de carga (W)",
+              "max_discharge_w": "Potencia máxima de descarga (W)"
             },
             "data_description": {
               "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -1378,7 +1434,11 @@
               "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
               "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
               "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+              "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+              "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+              "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+              "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
             }
           }
         }
@@ -1462,7 +1522,11 @@
           "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
           "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
           "block_discharge_with": "Bloquear la descarga con",
-          "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+          "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+          "fernsteuerung": "Control remoto (interruptor)",
+          "leistung": "Consigna del control remoto (W)",
+          "max_charge_w": "Potencia máxima de carga (W)",
+          "max_discharge_w": "Potencia máxima de descarga (W)"
         },
         "data_description": {
           "ac_pv_input_enabled": "Activado si un inversor FV está en la entrada de red.",
@@ -1540,7 +1604,11 @@
           "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
           "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
           "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+          "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+          "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+          "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+          "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
         },
         "sections": {
           "advanced": {
@@ -1627,7 +1695,11 @@
               "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
               "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
               "block_discharge_with": "Bloquear la descarga con",
-              "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+              "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+              "fernsteuerung": "Control remoto (interruptor)",
+              "leistung": "Consigna del control remoto (W)",
+              "max_charge_w": "Potencia máxima de carga (W)",
+              "max_discharge_w": "Potencia máxima de descarga (W)"
             },
             "data_description": {
               "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -1710,7 +1782,11 @@
               "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
               "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
               "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+              "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+              "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+              "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+              "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
             }
           }
         }
@@ -1794,7 +1870,11 @@
           "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
           "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
           "block_discharge_with": "Bloquear la descarga con",
-          "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+          "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+          "fernsteuerung": "Control remoto (interruptor)",
+          "leistung": "Consigna del control remoto (W)",
+          "max_charge_w": "Potencia máxima de carga (W)",
+          "max_discharge_w": "Potencia máxima de descarga (W)"
         },
         "data_description": {
           "ac_pv_input_enabled": "Activado si un inversor FV está en la entrada de red.",
@@ -1872,7 +1952,11 @@
           "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
           "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
           "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+          "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+          "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+          "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+          "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
         },
         "sections": {
           "advanced": {
@@ -1959,7 +2043,11 @@
               "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
               "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
               "block_discharge_with": "Bloquear la descarga con",
-              "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+              "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+              "fernsteuerung": "Control remoto (interruptor)",
+              "leistung": "Consigna del control remoto (W)",
+              "max_charge_w": "Potencia máxima de carga (W)",
+              "max_discharge_w": "Potencia máxima de descarga (W)"
             },
             "data_description": {
               "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -2042,7 +2130,11 @@
               "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
               "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
               "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+              "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+              "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+              "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+              "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
             }
           }
         }
@@ -2126,7 +2218,11 @@
           "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
           "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
           "block_discharge_with": "Bloquear la descarga con",
-          "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+          "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+          "fernsteuerung": "Control remoto (interruptor)",
+          "leistung": "Consigna del control remoto (W)",
+          "max_charge_w": "Potencia máxima de carga (W)",
+          "max_discharge_w": "Potencia máxima de descarga (W)"
         },
         "data_description": {
           "ac_pv_input_enabled": "Activado si un inversor FV está en la entrada de red.",
@@ -2204,7 +2300,11 @@
           "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
           "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
           "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+          "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+          "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+          "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+          "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
         },
         "sections": {
           "advanced": {
@@ -2291,7 +2391,11 @@
               "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
               "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
               "block_discharge_with": "Bloquear la descarga con",
-              "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+              "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+              "fernsteuerung": "Control remoto (interruptor)",
+              "leistung": "Consigna del control remoto (W)",
+              "max_charge_w": "Potencia máxima de carga (W)",
+              "max_discharge_w": "Potencia máxima de descarga (W)"
             },
             "data_description": {
               "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -2374,7 +2478,11 @@
               "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
               "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
               "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+              "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+              "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+              "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+              "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
             }
           }
         }
@@ -2504,7 +2612,11 @@
           "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
           "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
           "block_discharge_with": "Bloquear la descarga con",
-          "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+          "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+          "fernsteuerung": "Control remoto (interruptor)",
+          "leistung": "Consigna del control remoto (W)",
+          "max_charge_w": "Potencia máxima de carga (W)",
+          "max_discharge_w": "Potencia máxima de descarga (W)"
         },
         "data_description": {
           "capacity_kwh": "P. ej. 10. Toma el tamaño útil si se indican ambos.",
@@ -2584,7 +2696,11 @@
           "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
           "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
           "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+          "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+          "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+          "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+          "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+          "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
         },
         "sections": {
           "advanced": {
@@ -2671,7 +2787,11 @@
               "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
               "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
               "block_discharge_with": "Bloquear la descarga con",
-              "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+              "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+              "fernsteuerung": "Control remoto (interruptor)",
+              "leistung": "Consigna del control remoto (W)",
+              "max_charge_w": "Potencia máxima de carga (W)",
+              "max_discharge_w": "Potencia máxima de descarga (W)"
             },
             "data_description": {
               "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -2754,7 +2874,11 @@
               "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
               "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
               "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+              "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+              "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+              "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+              "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+              "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
             }
           }
         }
@@ -3093,18 +3217,6 @@
           "state_ready": "Separados por comas, p. ej. ready.",
           "state_running": "Separados por comas, p. ej. run, delayedstart."
         }
-      },
-      "tariff_sensor": {
-        "title": "Sensor de precio propio",
-        "description": "Home Assistant lee los precios de un sensor que eliges y los pasa a EOS tal cual — con tarifa de red, impuestos y tasas. Úsalo cuando tu precio final cambia cada hora y un recargo fijo no encaja.",
-        "data": {
-          "entity": "Sensor de precio",
-          "attribute": "Atributo con los precios por hora"
-        },
-        "data_description": {
-          "entity": "El sensor contiene el precio bruto por kWh; su atributo (por defecto: prices) asigna a cada hora su precio.",
-          "attribute": "Normalmente «prices» — déjalo vacío para usar el valor por defecto."
-        }
       }
     },
     "error": {
@@ -3323,7 +3435,10 @@
           "heat_grid_entity": "Selector smart-grid (bloqueo de red)",
           "heat_allow_option": "Opción de permitir (la bomba puede funcionar)",
           "heat_lock_option": "Opción de bloqueo (bloqueo de red)",
-          "heat_floor_w": "Media por debajo de la cual cuenta como “no funciona” (W)"
+          "heat_floor_w": "Media por debajo de la cual cuenta como “no funciona” (W)",
+          "heat_min_room_entity": "Temperatura de la habitación (límite de confort, opcional)",
+          "heat_min_room_entity_alt": "Segunda temperatura de la habitación (opcional)",
+          "heat_min_room_c": "Calentar por debajo de esta temperatura (°C)"
         }
       },
       "init": {
@@ -4361,7 +4476,8 @@
         "victron_gx": "Victron – mediante la integración «Victron GX»",
         "victron_ha": "Victron – mediante la integración «Victron MQTT» (HACS)",
         "victron_modbus": "Victron – directamente en el equipo GX (Modbus)",
-        "solaredge_ha": "SolarEdge – mediante la integración «SolarEdge Modbus» de Home Assistant"
+        "solaredge_ha": "SolarEdge – mediante la integración «SolarEdge Modbus» de Home Assistant",
+        "e3dc": "E3/DC – mediante la integración E3/DC RSCP en Home Assistant"
       }
     },
     "plugin_choice_inverter": {
@@ -4625,6 +4741,18 @@
         "no_wallbox": "Guardar este coche sin cargador propio",
         "skip": "Es el mismo coche: no añadirlo otra vez"
       }
+    },
+    "plugin_battery_e3dc_soc_scale": {
+      "options": {
+        "percent": "Porcentaje (0–100)",
+        "factor": "Fracción (0–1)"
+      }
+    },
+    "plugin_battery_e3dc_battery_power_sign": {
+      "options": {
+        "charging_positive": "Positivo = la batería se carga",
+        "discharging_positive": "Positivo = la batería se descarga"
+      }
     }
   },
   "exceptions": {
@@ -4774,7 +4902,11 @@
             "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
             "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
             "block_discharge_with": "Bloquear la descarga con",
-            "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+            "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+            "fernsteuerung": "Control remoto (interruptor)",
+            "leistung": "Consigna del control remoto (W)",
+            "max_charge_w": "Potencia máxima de carga (W)",
+            "max_discharge_w": "Potencia máxima de descarga (W)"
           },
           "data_description": {
             "grid_source": "Actívalo solo si este equipo lee el contador de la acometida.",
@@ -4853,7 +4985,11 @@
             "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
             "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
             "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+            "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+            "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+            "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+            "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
           },
           "sections": {
             "advanced": {
@@ -4940,7 +5076,11 @@
                 "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
                 "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
                 "block_discharge_with": "Bloquear la descarga con",
-                "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+                "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+                "fernsteuerung": "Control remoto (interruptor)",
+                "leistung": "Consigna del control remoto (W)",
+                "max_charge_w": "Potencia máxima de carga (W)",
+                "max_discharge_w": "Potencia máxima de descarga (W)"
               },
               "data_description": {
                 "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -5023,7 +5163,11 @@
                 "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
                 "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
                 "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+                "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+                "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+                "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+                "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
               }
             },
             "inverter_values": {
@@ -5140,7 +5284,11 @@
             "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
             "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
             "block_discharge_with": "Bloquear la descarga con",
-            "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+            "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+            "fernsteuerung": "Control remoto (interruptor)",
+            "leistung": "Consigna del control remoto (W)",
+            "max_charge_w": "Potencia máxima de carga (W)",
+            "max_discharge_w": "Potencia máxima de descarga (W)"
           },
           "data_description": {
             "ac_pv_input_enabled": "Activado si un inversor FV está en la entrada de red.",
@@ -5218,7 +5366,11 @@
             "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
             "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
             "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+            "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+            "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+            "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+            "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
           },
           "sections": {
             "advanced": {
@@ -5305,7 +5457,11 @@
                 "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
                 "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
                 "block_discharge_with": "Bloquear la descarga con",
-                "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+                "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+                "fernsteuerung": "Control remoto (interruptor)",
+                "leistung": "Consigna del control remoto (W)",
+                "max_charge_w": "Potencia máxima de carga (W)",
+                "max_discharge_w": "Potencia máxima de descarga (W)"
               },
               "data_description": {
                 "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -5388,7 +5544,11 @@
                 "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
                 "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
                 "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+                "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+                "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+                "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+                "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
               }
             }
           }
@@ -5472,7 +5632,11 @@
             "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
             "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
             "block_discharge_with": "Bloquear la descarga con",
-            "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+            "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+            "fernsteuerung": "Control remoto (interruptor)",
+            "leistung": "Consigna del control remoto (W)",
+            "max_charge_w": "Potencia máxima de carga (W)",
+            "max_discharge_w": "Potencia máxima de descarga (W)"
           },
           "data_description": {
             "ac_pv_input_enabled": "Activado si un inversor FV está en la entrada de red.",
@@ -5550,7 +5714,11 @@
             "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
             "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
             "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+            "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+            "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+            "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+            "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
           },
           "sections": {
             "advanced": {
@@ -5637,7 +5805,11 @@
                 "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
                 "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
                 "block_discharge_with": "Bloquear la descarga con",
-                "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+                "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+                "fernsteuerung": "Control remoto (interruptor)",
+                "leistung": "Consigna del control remoto (W)",
+                "max_charge_w": "Potencia máxima de carga (W)",
+                "max_discharge_w": "Potencia máxima de descarga (W)"
               },
               "data_description": {
                 "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -5720,7 +5892,11 @@
                 "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
                 "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
                 "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+                "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+                "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+                "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+                "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
               }
             }
           }
@@ -5804,7 +5980,11 @@
             "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
             "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
             "block_discharge_with": "Bloquear la descarga con",
-            "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+            "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+            "fernsteuerung": "Control remoto (interruptor)",
+            "leistung": "Consigna del control remoto (W)",
+            "max_charge_w": "Potencia máxima de carga (W)",
+            "max_discharge_w": "Potencia máxima de descarga (W)"
           },
           "data_description": {
             "ac_pv_input_enabled": "Activado si un inversor FV está en la entrada de red.",
@@ -5882,7 +6062,11 @@
             "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
             "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
             "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+            "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+            "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+            "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+            "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
           },
           "sections": {
             "advanced": {
@@ -5969,7 +6153,11 @@
                 "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
                 "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
                 "block_discharge_with": "Bloquear la descarga con",
-                "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+                "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+                "fernsteuerung": "Control remoto (interruptor)",
+                "leistung": "Consigna del control remoto (W)",
+                "max_charge_w": "Potencia máxima de carga (W)",
+                "max_discharge_w": "Potencia máxima de descarga (W)"
               },
               "data_description": {
                 "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -6052,7 +6240,11 @@
                 "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
                 "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
                 "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+                "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+                "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+                "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+                "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
               }
             }
           }
@@ -6136,7 +6328,11 @@
             "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
             "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
             "block_discharge_with": "Bloquear la descarga con",
-            "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+            "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+            "fernsteuerung": "Control remoto (interruptor)",
+            "leistung": "Consigna del control remoto (W)",
+            "max_charge_w": "Potencia máxima de carga (W)",
+            "max_discharge_w": "Potencia máxima de descarga (W)"
           },
           "data_description": {
             "ac_pv_input_enabled": "Activado si un inversor FV está en la entrada de red.",
@@ -6214,7 +6410,11 @@
             "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
             "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
             "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+            "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+            "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+            "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+            "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
           },
           "sections": {
             "advanced": {
@@ -6301,7 +6501,11 @@
                 "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
                 "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
                 "block_discharge_with": "Bloquear la descarga con",
-                "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+                "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+                "fernsteuerung": "Control remoto (interruptor)",
+                "leistung": "Consigna del control remoto (W)",
+                "max_charge_w": "Potencia máxima de carga (W)",
+                "max_discharge_w": "Potencia máxima de descarga (W)"
               },
               "data_description": {
                 "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -6384,7 +6588,11 @@
                 "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
                 "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
                 "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+                "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+                "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+                "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+                "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
               }
             }
           }
@@ -6468,7 +6676,11 @@
             "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
             "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
             "block_discharge_with": "Bloquear la descarga con",
-            "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+            "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+            "fernsteuerung": "Control remoto (interruptor)",
+            "leistung": "Consigna del control remoto (W)",
+            "max_charge_w": "Potencia máxima de carga (W)",
+            "max_discharge_w": "Potencia máxima de descarga (W)"
           },
           "data_description": {
             "ac_pv_input_enabled": "Activado si un inversor FV está en la entrada de red.",
@@ -6546,7 +6758,11 @@
             "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
             "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
             "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+            "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+            "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+            "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+            "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
           },
           "sections": {
             "advanced": {
@@ -6633,7 +6849,11 @@
                 "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
                 "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
                 "block_discharge_with": "Bloquear la descarga con",
-                "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+                "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+                "fernsteuerung": "Control remoto (interruptor)",
+                "leistung": "Consigna del control remoto (W)",
+                "max_charge_w": "Potencia máxima de carga (W)",
+                "max_discharge_w": "Potencia máxima de descarga (W)"
               },
               "data_description": {
                 "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -6716,7 +6936,11 @@
                 "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
                 "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
                 "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+                "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+                "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+                "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+                "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
               }
             }
           }
@@ -6846,7 +7070,11 @@
             "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
             "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
             "block_discharge_with": "Bloquear la descarga con",
-            "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+            "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+            "fernsteuerung": "Control remoto (interruptor)",
+            "leistung": "Consigna del control remoto (W)",
+            "max_charge_w": "Potencia máxima de carga (W)",
+            "max_discharge_w": "Potencia máxima de descarga (W)"
           },
           "data_description": {
             "capacity_kwh": "P. ej. 10. Toma el tamaño útil si se indican ambos.",
@@ -6926,7 +7154,11 @@
             "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
             "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
             "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+            "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+            "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+            "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+            "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+            "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
           },
           "sections": {
             "advanced": {
@@ -7013,7 +7245,11 @@
                 "battery_max_charge_w": "Potencia máxima de carga de la batería (W)",
                 "battery_max_discharge_w": "Potencia máxima de descarga de la batería (W)",
                 "block_discharge_with": "Bloquear la descarga con",
-                "power_step_w": "Cambio mínimo de un límite que se escribe (W)"
+                "power_step_w": "Cambio mínimo de un límite que se escribe (W)",
+                "fernsteuerung": "Control remoto (interruptor)",
+                "leistung": "Consigna del control remoto (W)",
+                "max_charge_w": "Potencia máxima de carga (W)",
+                "max_discharge_w": "Potencia máxima de descarga (W)"
               },
               "data_description": {
                 "mode_map": "Qué opción de la entidad de selección corresponde a cada modo.",
@@ -7096,7 +7332,11 @@
                 "battery_max_charge_w": "Figura en la ficha técnica. Home Assistant solo conoce un límite mucho más alto. También se fija al liberar.",
                 "battery_max_discharge_w": "Figura en la ficha técnica. También se fija al liberar.",
                 "block_discharge_with": "«Límite de descarga 0 W» bloquea la descarga y sigue almacenando el excedente fotovoltaico; se midió en un SolarEdge SE10K. Elija «Detener la batería» si su inversor no respeta este límite; entretanto no se almacena el excedente fotovoltaico.",
-                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre."
+                "power_step_w": "El inversor probablemente guarda los ajustes en una memoria flash, que se desgasta. Un cambio menor no se escribe. 0 W y la potencia máxima se escriben siempre.",
+                "fernsteuerung": "El interruptor del E3/DC que activa el control externo; al apagarlo devuelve el almacenamiento al E3/DC.",
+                "leistung": "La consigna con signo que aplica el E3/DC: un valor positivo carga, uno negativo descarga.",
+                "max_charge_w": "La mayor potencia de carga que acepta el almacenamiento; el E3/DC ignora un valor mayor. El S10 E admite 2250 W.",
+                "max_discharge_w": "La mayor potencia de descarga que entrega el almacenamiento."
               }
             }
           }

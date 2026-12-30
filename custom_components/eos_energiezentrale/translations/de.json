@@ -313,6 +313,18 @@
           "result_failed": "Zurück"
         }
       },
+      "tariff_sensor": {
+        "title": "Eigener Preissensor",
+        "description": "Home Assistant liest die Preise von einem Sensor, den du auswählst, und gibt sie unverändert an EOS weiter — mit Netzentgelt, Abgaben und Steuern. Nimm das, wenn dein Endpreis sich stündlich ändert und ein pauschaler Aufschlag nicht passt.",
+        "data": {
+          "entity": "Preissensor",
+          "attribute": "Attribut mit den Stundenpreisen"
+        },
+        "data_description": {
+          "entity": "Der Sensor enthält den Bruttopreis pro kWh; sein Attribut (Standard: prices) ordnet jede Stunde ihrem Preis zu.",
+          "attribute": "Meist „prices“ — leer lassen, um den Standard zu nutzen."
+        }
+      },
       "storage_user": {
         "title": "Von welchem Hersteller ist dein Speicher?",
         "description": "Wähle den Hersteller. Steht er nicht dabei, nimm „Anderer Hersteller“; EOS liest den Speicher dann über Home Assistant.",
@@ -432,7 +444,11 @@
           "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
           "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
           "block_discharge_with": "Entladen sperren mit",
-          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+          "fernsteuerung": "Fernsteuerung (Schalter)",
+          "leistung": "Fernsteuerung-Sollwert (W)",
+          "max_charge_w": "Maximale Ladeleistung (W)",
+          "max_discharge_w": "Maximale Entladeleistung (W)"
         },
         "data_description": {
           "grid_source": "Nur einschalten, wenn dieses Gerät den Zähler am Hausanschluss ausliest.",
@@ -511,7 +527,11 @@
           "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
           "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
           "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+          "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+          "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+          "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+          "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
         },
         "sections": {
           "advanced": {
@@ -598,7 +618,11 @@
               "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
               "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
               "block_discharge_with": "Entladen sperren mit",
-              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+              "fernsteuerung": "Fernsteuerung (Schalter)",
+              "leistung": "Fernsteuerung-Sollwert (W)",
+              "max_charge_w": "Maximale Ladeleistung (W)",
+              "max_discharge_w": "Maximale Entladeleistung (W)"
             },
             "data_description": {
               "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -681,7 +705,11 @@
               "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
               "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
               "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+              "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+              "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+              "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+              "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
             }
           },
           "inverter_values": {
@@ -798,7 +826,11 @@
           "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
           "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
           "block_discharge_with": "Entladen sperren mit",
-          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+          "fernsteuerung": "Fernsteuerung (Schalter)",
+          "leistung": "Fernsteuerung-Sollwert (W)",
+          "max_charge_w": "Maximale Ladeleistung (W)",
+          "max_discharge_w": "Maximale Entladeleistung (W)"
         },
         "data_description": {
           "ac_pv_input_enabled": "An, wenn ein PV-Wechselrichter am Netzeingang hängt.",
@@ -876,7 +908,11 @@
           "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
           "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
           "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+          "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+          "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+          "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+          "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
         },
         "sections": {
           "advanced": {
@@ -963,7 +999,11 @@
               "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
               "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
               "block_discharge_with": "Entladen sperren mit",
-              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+              "fernsteuerung": "Fernsteuerung (Schalter)",
+              "leistung": "Fernsteuerung-Sollwert (W)",
+              "max_charge_w": "Maximale Ladeleistung (W)",
+              "max_discharge_w": "Maximale Entladeleistung (W)"
             },
             "data_description": {
               "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -1046,7 +1086,11 @@
               "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
               "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
               "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+              "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+              "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+              "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+              "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
             }
           }
         }
@@ -1130,7 +1174,11 @@
           "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
           "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
           "block_discharge_with": "Entladen sperren mit",
-          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+          "fernsteuerung": "Fernsteuerung (Schalter)",
+          "leistung": "Fernsteuerung-Sollwert (W)",
+          "max_charge_w": "Maximale Ladeleistung (W)",
+          "max_discharge_w": "Maximale Entladeleistung (W)"
         },
         "data_description": {
           "ac_pv_input_enabled": "An, wenn ein PV-Wechselrichter am Netzeingang hängt.",
@@ -1208,7 +1256,11 @@
           "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
           "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
           "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+          "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+          "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+          "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+          "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
         },
         "sections": {
           "advanced": {
@@ -1295,7 +1347,11 @@
               "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
               "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
               "block_discharge_with": "Entladen sperren mit",
-              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+              "fernsteuerung": "Fernsteuerung (Schalter)",
+              "leistung": "Fernsteuerung-Sollwert (W)",
+              "max_charge_w": "Maximale Ladeleistung (W)",
+              "max_discharge_w": "Maximale Entladeleistung (W)"
             },
             "data_description": {
               "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -1378,7 +1434,11 @@
               "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
               "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
               "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+              "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+              "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+              "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+              "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
             }
           }
         }
@@ -1462,7 +1522,11 @@
           "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
           "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
           "block_discharge_with": "Entladen sperren mit",
-          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+          "fernsteuerung": "Fernsteuerung (Schalter)",
+          "leistung": "Fernsteuerung-Sollwert (W)",
+          "max_charge_w": "Maximale Ladeleistung (W)",
+          "max_discharge_w": "Maximale Entladeleistung (W)"
         },
         "data_description": {
           "ac_pv_input_enabled": "An, wenn ein PV-Wechselrichter am Netzeingang hängt.",
@@ -1540,7 +1604,11 @@
           "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
           "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
           "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+          "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+          "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+          "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+          "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
         },
         "sections": {
           "advanced": {
@@ -1627,7 +1695,11 @@
               "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
               "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
               "block_discharge_with": "Entladen sperren mit",
-              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+              "fernsteuerung": "Fernsteuerung (Schalter)",
+              "leistung": "Fernsteuerung-Sollwert (W)",
+              "max_charge_w": "Maximale Ladeleistung (W)",
+              "max_discharge_w": "Maximale Entladeleistung (W)"
             },
             "data_description": {
               "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -1710,7 +1782,11 @@
               "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
               "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
               "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+              "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+              "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+              "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+              "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
             }
           }
         }
@@ -1794,7 +1870,11 @@
           "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
           "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
           "block_discharge_with": "Entladen sperren mit",
-          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+          "fernsteuerung": "Fernsteuerung (Schalter)",
+          "leistung": "Fernsteuerung-Sollwert (W)",
+          "max_charge_w": "Maximale Ladeleistung (W)",
+          "max_discharge_w": "Maximale Entladeleistung (W)"
         },
         "data_description": {
           "ac_pv_input_enabled": "An, wenn ein PV-Wechselrichter am Netzeingang hängt.",
@@ -1872,7 +1952,11 @@
           "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
           "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
           "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+          "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+          "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+          "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+          "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
         },
         "sections": {
           "advanced": {
@@ -1959,7 +2043,11 @@
               "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
               "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
               "block_discharge_with": "Entladen sperren mit",
-              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+              "fernsteuerung": "Fernsteuerung (Schalter)",
+              "leistung": "Fernsteuerung-Sollwert (W)",
+              "max_charge_w": "Maximale Ladeleistung (W)",
+              "max_discharge_w": "Maximale Entladeleistung (W)"
             },
             "data_description": {
               "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -2042,7 +2130,11 @@
               "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
               "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
               "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+              "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+              "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+              "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+              "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
             }
           }
         }
@@ -2126,7 +2218,11 @@
           "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
           "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
           "block_discharge_with": "Entladen sperren mit",
-          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+          "fernsteuerung": "Fernsteuerung (Schalter)",
+          "leistung": "Fernsteuerung-Sollwert (W)",
+          "max_charge_w": "Maximale Ladeleistung (W)",
+          "max_discharge_w": "Maximale Entladeleistung (W)"
         },
         "data_description": {
           "ac_pv_input_enabled": "An, wenn ein PV-Wechselrichter am Netzeingang hängt.",
@@ -2204,7 +2300,11 @@
           "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
           "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
           "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+          "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+          "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+          "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+          "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
         },
         "sections": {
           "advanced": {
@@ -2291,7 +2391,11 @@
               "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
               "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
               "block_discharge_with": "Entladen sperren mit",
-              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+              "fernsteuerung": "Fernsteuerung (Schalter)",
+              "leistung": "Fernsteuerung-Sollwert (W)",
+              "max_charge_w": "Maximale Ladeleistung (W)",
+              "max_discharge_w": "Maximale Entladeleistung (W)"
             },
             "data_description": {
               "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -2374,7 +2478,11 @@
               "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
               "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
               "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+              "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+              "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+              "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+              "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
             }
           }
         }
@@ -2504,7 +2612,11 @@
           "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
           "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
           "block_discharge_with": "Entladen sperren mit",
-          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+          "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+          "fernsteuerung": "Fernsteuerung (Schalter)",
+          "leistung": "Fernsteuerung-Sollwert (W)",
+          "max_charge_w": "Maximale Ladeleistung (W)",
+          "max_discharge_w": "Maximale Entladeleistung (W)"
         },
         "data_description": {
           "capacity_kwh": "Z. B. 10. Nimm die nutzbare Größe, wenn beide angegeben sind.",
@@ -2584,7 +2696,11 @@
           "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
           "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
           "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+          "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+          "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+          "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+          "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+          "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
         },
         "sections": {
           "advanced": {
@@ -2671,7 +2787,11 @@
               "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
               "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
               "block_discharge_with": "Entladen sperren mit",
-              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+              "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+              "fernsteuerung": "Fernsteuerung (Schalter)",
+              "leistung": "Fernsteuerung-Sollwert (W)",
+              "max_charge_w": "Maximale Ladeleistung (W)",
+              "max_discharge_w": "Maximale Entladeleistung (W)"
             },
             "data_description": {
               "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -2754,7 +2874,11 @@
               "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
               "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
               "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+              "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+              "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+              "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+              "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+              "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
             }
           }
         }
@@ -3093,18 +3217,6 @@
           "state_ready": "Mit Komma getrennt, z. B. ready.",
           "state_running": "Mit Komma getrennt, z. B. run, delayedstart."
         }
-      },
-      "tariff_sensor": {
-        "title": "Eigener Preissensor",
-        "description": "Home Assistant liest die Preise von einem Sensor, den du auswählst, und gibt sie unverändert an EOS weiter — mit Netzentgelt, Abgaben und Steuern. Nimm das, wenn dein Endpreis sich stündlich ändert und ein pauschaler Aufschlag nicht passt.",
-        "data": {
-          "entity": "Preissensor",
-          "attribute": "Attribut mit den Stundenpreisen"
-        },
-        "data_description": {
-          "entity": "Der Sensor enthält den Bruttopreis pro kWh; sein Attribut (Standard: prices) ordnet jede Stunde ihrem Preis zu.",
-          "attribute": "Meist „prices“ — leer lassen, um den Standard zu nutzen."
-        }
       }
     },
     "error": {
@@ -3323,7 +3435,10 @@
           "heat_grid_entity": "Smart-Grid-Auswahl (Netzsperre)",
           "heat_allow_option": "Option zum Freigeben (WP darf laufen)",
           "heat_lock_option": "Option zum Sperren (Netzsperre)",
-          "heat_floor_w": "Ø-Leistung unter der als „kein Betrieb“ gilt (W)"
+          "heat_floor_w": "Ø-Leistung unter der als „kein Betrieb“ gilt (W)",
+          "heat_min_room_entity": "Raumtemperatur (Komfortgrenze, optional)",
+          "heat_min_room_entity_alt": "Zweite Raumtemperatur (optional)",
+          "heat_min_room_c": "Heizen unter dieser Raumtemperatur (°C)"
         }
       },
       "init": {
@@ -4361,7 +4476,8 @@
         "victron_gx": "Victron – über die Integration „Victron GX“",
         "victron_ha": "Victron – über die Integration „Victron MQTT“ (HACS)",
         "victron_modbus": "Victron – direkt am GX-Gerät (Modbus)",
-        "solaredge_ha": "SolarEdge – über die Integration „SolarEdge Modbus“ in Home Assistant"
+        "solaredge_ha": "SolarEdge – über die Integration „SolarEdge Modbus“ in Home Assistant",
+        "e3dc": "E3/DC – über die E3/DC-RSCP-Integration in Home Assistant"
       }
     },
     "plugin_choice_inverter": {
@@ -4625,6 +4741,18 @@
         "no_wallbox": "Dieses Auto ohne eigene Wallbox speichern",
         "skip": "Es ist dasselbe Auto: nicht noch einmal anlegen"
       }
+    },
+    "plugin_battery_e3dc_soc_scale": {
+      "options": {
+        "percent": "Prozent (0–100)",
+        "factor": "Anteil (0–1)"
+      }
+    },
+    "plugin_battery_e3dc_battery_power_sign": {
+      "options": {
+        "charging_positive": "Positiv = der Speicher lädt",
+        "discharging_positive": "Positiv = der Speicher entlädt"
+      }
     }
   },
   "exceptions": {
@@ -4774,7 +4902,11 @@
             "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
             "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
             "block_discharge_with": "Entladen sperren mit",
-            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+            "fernsteuerung": "Fernsteuerung (Schalter)",
+            "leistung": "Fernsteuerung-Sollwert (W)",
+            "max_charge_w": "Maximale Ladeleistung (W)",
+            "max_discharge_w": "Maximale Entladeleistung (W)"
           },
           "data_description": {
             "grid_source": "Nur einschalten, wenn dieses Gerät den Zähler am Hausanschluss ausliest.",
@@ -4853,7 +4985,11 @@
             "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
             "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
             "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+            "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+            "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+            "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+            "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
           },
           "sections": {
             "advanced": {
@@ -4940,7 +5076,11 @@
                 "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
                 "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
                 "block_discharge_with": "Entladen sperren mit",
-                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+                "fernsteuerung": "Fernsteuerung (Schalter)",
+                "leistung": "Fernsteuerung-Sollwert (W)",
+                "max_charge_w": "Maximale Ladeleistung (W)",
+                "max_discharge_w": "Maximale Entladeleistung (W)"
               },
               "data_description": {
                 "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -5023,7 +5163,11 @@
                 "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+                "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+                "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+                "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+                "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
               }
             },
             "inverter_values": {
@@ -5140,7 +5284,11 @@
             "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
             "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
             "block_discharge_with": "Entladen sperren mit",
-            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+            "fernsteuerung": "Fernsteuerung (Schalter)",
+            "leistung": "Fernsteuerung-Sollwert (W)",
+            "max_charge_w": "Maximale Ladeleistung (W)",
+            "max_discharge_w": "Maximale Entladeleistung (W)"
           },
           "data_description": {
             "ac_pv_input_enabled": "An, wenn ein PV-Wechselrichter am Netzeingang hängt.",
@@ -5218,7 +5366,11 @@
             "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
             "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
             "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+            "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+            "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+            "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+            "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
           },
           "sections": {
             "advanced": {
@@ -5305,7 +5457,11 @@
                 "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
                 "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
                 "block_discharge_with": "Entladen sperren mit",
-                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+                "fernsteuerung": "Fernsteuerung (Schalter)",
+                "leistung": "Fernsteuerung-Sollwert (W)",
+                "max_charge_w": "Maximale Ladeleistung (W)",
+                "max_discharge_w": "Maximale Entladeleistung (W)"
               },
               "data_description": {
                 "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -5388,7 +5544,11 @@
                 "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+                "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+                "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+                "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+                "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
               }
             }
           }
@@ -5472,7 +5632,11 @@
             "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
             "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
             "block_discharge_with": "Entladen sperren mit",
-            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+            "fernsteuerung": "Fernsteuerung (Schalter)",
+            "leistung": "Fernsteuerung-Sollwert (W)",
+            "max_charge_w": "Maximale Ladeleistung (W)",
+            "max_discharge_w": "Maximale Entladeleistung (W)"
           },
           "data_description": {
             "ac_pv_input_enabled": "An, wenn ein PV-Wechselrichter am Netzeingang hängt.",
@@ -5550,7 +5714,11 @@
             "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
             "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
             "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+            "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+            "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+            "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+            "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
           },
           "sections": {
             "advanced": {
@@ -5637,7 +5805,11 @@
                 "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
                 "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
                 "block_discharge_with": "Entladen sperren mit",
-                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+                "fernsteuerung": "Fernsteuerung (Schalter)",
+                "leistung": "Fernsteuerung-Sollwert (W)",
+                "max_charge_w": "Maximale Ladeleistung (W)",
+                "max_discharge_w": "Maximale Entladeleistung (W)"
               },
               "data_description": {
                 "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -5720,7 +5892,11 @@
                 "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+                "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+                "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+                "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+                "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
               }
             }
           }
@@ -5804,7 +5980,11 @@
             "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
             "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
             "block_discharge_with": "Entladen sperren mit",
-            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+            "fernsteuerung": "Fernsteuerung (Schalter)",
+            "leistung": "Fernsteuerung-Sollwert (W)",
+            "max_charge_w": "Maximale Ladeleistung (W)",
+            "max_discharge_w": "Maximale Entladeleistung (W)"
           },
           "data_description": {
             "ac_pv_input_enabled": "An, wenn ein PV-Wechselrichter am Netzeingang hängt.",
@@ -5882,7 +6062,11 @@
             "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
             "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
             "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+            "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+            "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+            "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+            "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
           },
           "sections": {
             "advanced": {
@@ -5969,7 +6153,11 @@
                 "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
                 "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
                 "block_discharge_with": "Entladen sperren mit",
-                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+                "fernsteuerung": "Fernsteuerung (Schalter)",
+                "leistung": "Fernsteuerung-Sollwert (W)",
+                "max_charge_w": "Maximale Ladeleistung (W)",
+                "max_discharge_w": "Maximale Entladeleistung (W)"
               },
               "data_description": {
                 "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -6052,7 +6240,11 @@
                 "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+                "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+                "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+                "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+                "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
               }
             }
           }
@@ -6136,7 +6328,11 @@
             "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
             "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
             "block_discharge_with": "Entladen sperren mit",
-            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+            "fernsteuerung": "Fernsteuerung (Schalter)",
+            "leistung": "Fernsteuerung-Sollwert (W)",
+            "max_charge_w": "Maximale Ladeleistung (W)",
+            "max_discharge_w": "Maximale Entladeleistung (W)"
           },
           "data_description": {
             "ac_pv_input_enabled": "An, wenn ein PV-Wechselrichter am Netzeingang hängt.",
@@ -6214,7 +6410,11 @@
             "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
             "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
             "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+            "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+            "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+            "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+            "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
           },
           "sections": {
             "advanced": {
@@ -6301,7 +6501,11 @@
                 "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
                 "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
                 "block_discharge_with": "Entladen sperren mit",
-                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+                "fernsteuerung": "Fernsteuerung (Schalter)",
+                "leistung": "Fernsteuerung-Sollwert (W)",
+                "max_charge_w": "Maximale Ladeleistung (W)",
+                "max_discharge_w": "Maximale Entladeleistung (W)"
               },
               "data_description": {
                 "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -6384,7 +6588,11 @@
                 "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+                "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+                "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+                "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+                "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
               }
             }
           }
@@ -6468,7 +6676,11 @@
             "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
             "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
             "block_discharge_with": "Entladen sperren mit",
-            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+            "fernsteuerung": "Fernsteuerung (Schalter)",
+            "leistung": "Fernsteuerung-Sollwert (W)",
+            "max_charge_w": "Maximale Ladeleistung (W)",
+            "max_discharge_w": "Maximale Entladeleistung (W)"
           },
           "data_description": {
             "ac_pv_input_enabled": "An, wenn ein PV-Wechselrichter am Netzeingang hängt.",
@@ -6546,7 +6758,11 @@
             "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
             "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
             "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+            "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+            "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+            "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+            "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
           },
           "sections": {
             "advanced": {
@@ -6633,7 +6849,11 @@
                 "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
                 "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
                 "block_discharge_with": "Entladen sperren mit",
-                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+                "fernsteuerung": "Fernsteuerung (Schalter)",
+                "leistung": "Fernsteuerung-Sollwert (W)",
+                "max_charge_w": "Maximale Ladeleistung (W)",
+                "max_discharge_w": "Maximale Entladeleistung (W)"
               },
               "data_description": {
                 "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -6716,7 +6936,11 @@
                 "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+                "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+                "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+                "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+                "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
               }
             }
           }
@@ -6846,7 +7070,11 @@
             "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
             "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
             "block_discharge_with": "Entladen sperren mit",
-            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+            "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+            "fernsteuerung": "Fernsteuerung (Schalter)",
+            "leistung": "Fernsteuerung-Sollwert (W)",
+            "max_charge_w": "Maximale Ladeleistung (W)",
+            "max_discharge_w": "Maximale Entladeleistung (W)"
           },
           "data_description": {
             "capacity_kwh": "Z. B. 10. Nimm die nutzbare Größe, wenn beide angegeben sind.",
@@ -6926,7 +7154,11 @@
             "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
             "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
             "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+            "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+            "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+            "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+            "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+            "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
           },
           "sections": {
             "advanced": {
@@ -7013,7 +7245,11 @@
                 "battery_max_charge_w": "Höchste Ladeleistung des Speichers (W)",
                 "battery_max_discharge_w": "Höchste Entladeleistung des Speichers (W)",
                 "block_discharge_with": "Entladen sperren mit",
-                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)"
+                "power_step_w": "Kleinste Änderung einer Grenze, die geschrieben wird (W)",
+                "fernsteuerung": "Fernsteuerung (Schalter)",
+                "leistung": "Fernsteuerung-Sollwert (W)",
+                "max_charge_w": "Maximale Ladeleistung (W)",
+                "max_discharge_w": "Maximale Entladeleistung (W)"
               },
               "data_description": {
                 "mode_map": "Welcher Wert der Auswahlliste zu welchem Modus gehört.",
@@ -7096,7 +7332,11 @@
                 "battery_max_charge_w": "Steht im Datenblatt. Home Assistant kennt nur eine viel zu hohe Grenze. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "battery_max_discharge_w": "Steht im Datenblatt. Der Wert wird auch bei der Rückgabe gesetzt.",
                 "block_discharge_with": "„Entladegrenze 0 W“ sperrt das Entladen und speichert PV-Überschuss weiter; an einem SolarEdge SE10K gemessen. „Speicher anhalten“ wählen, wenn der Wechselrichter diese Grenze nicht einhält; PV-Überschuss wird dann nicht gespeichert.",
-                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben."
+                "power_step_w": "Der Wechselrichter legt geschriebene Werte vermutlich in einem Flash-Speicher ab, der sich abnutzt. Eine kleinere Änderung wird nicht geschrieben. 0 W und die Höchstleistung werden immer geschrieben.",
+                "fernsteuerung": "Der E3/DC-Schalter, der die Fremdsteuerung einschaltet; beim Ausschalten übergibt er den Speicher zurück an den E3/DC.",
+                "leistung": "Der vorzeichenbehaftete Sollwert, den der E3/DC ausführt: ein positiver Wert lädt, ein negativer entlädt.",
+                "max_charge_w": "Die höchste Ladeleistung, die der Speicher annimmt; einen höheren Wert ignoriert der E3/DC. Der S10 E nimmt 2250 W.",
+                "max_discharge_w": "Die höchste Entladeleistung, die der Speicher abgibt."
               }
             }
           }

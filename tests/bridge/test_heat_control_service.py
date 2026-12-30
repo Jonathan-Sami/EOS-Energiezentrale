@@ -15,10 +15,22 @@ def _solution(watts):
     return {'solution': {'data': {_hour(): {'heat-pump1_planned_electric_w': watts}}}}
 
 
+class _States:
+    def __init__(self):
+        self.rows = {}
+
+    def set(self, entity, state):
+        self.rows[entity] = SimpleNamespace(state=state)
+
+    def get(self, entity):
+        return self.rows.get(entity)
+
+
 class _Hass:
     def __init__(self):
         self.calls = []
         self.services = self
+        self.states = _States()
 
     async def async_add_executor_job(self, fn, *args):
         return fn(*args)
@@ -72,6 +84,55 @@ class HeatControlServiceCase(unittest.IsolatedAsyncioTestCase):
         await control._apply(control.config())
         await control._apply(control.config())
         self.assertEqual(len(coordinator.hass.calls), 1)
+
+    async def test_a_cold_room_forces_allow_even_when_the_plan_locks(self):
+        coordinator = _Coordinator({'heat_control_enabled': True, 'heat_grid_entity': 'select.sg',
+                                    'heat_min_room_entity': 'sensor.room', 'heat_min_room_c': 17},
+                                   _solution(0))
+        coordinator.hass.states.set('sensor.room', '16.4')
+        control = HeatControl(coordinator)
+        await control._apply(control.config())
+        self.assertEqual(coordinator.hass.calls[-1][2]['option'], 'off')
+
+    async def test_a_warm_room_leaves_the_plan_lock_in_place(self):
+        coordinator = _Coordinator({'heat_control_enabled': True, 'heat_grid_entity': 'select.sg',
+                                    'heat_lock_option': 'plus_minus',
+                                    'heat_min_room_entity': 'sensor.room', 'heat_min_room_c': 17},
+                                   _solution(0))
+        coordinator.hass.states.set('sensor.room', '20.1')
+        control = HeatControl(coordinator)
+        await control._apply(control.config())
+        self.assertEqual(coordinator.hass.calls[-1][2]['option'], 'plus_minus')
+
+    async def test_the_colder_of_two_room_sensors_decides(self):
+        coordinator = _Coordinator({'heat_control_enabled': True, 'heat_grid_entity': 'select.sg',
+                                    'heat_min_room_entity': 'sensor.a', 'heat_min_room_entity_alt': 'sensor.b',
+                                    'heat_min_room_c': 17}, _solution(0))
+        coordinator.hass.states.set('sensor.a', '20.0')
+        coordinator.hass.states.set('sensor.b', '16.0')
+        control = HeatControl(coordinator)
+        await control._apply(control.config())
+        self.assertEqual(coordinator.hass.calls[-1][2]['option'], 'off')
+
+    async def test_a_dead_room_sensor_is_ignored_and_never_forces_heat(self):
+        coordinator = _Coordinator({'heat_control_enabled': True, 'heat_grid_entity': 'select.sg',
+                                    'heat_lock_option': 'plus_minus',
+                                    'heat_min_room_entity': 'sensor.dead', 'heat_min_room_entity_alt': 'sensor.ok',
+                                    'heat_min_room_c': 17}, _solution(0))
+        coordinator.hass.states.set('sensor.dead', 'unavailable')
+        coordinator.hass.states.set('sensor.ok', '21.0')
+        control = HeatControl(coordinator)
+        await control._apply(control.config())
+        self.assertEqual(coordinator.hass.calls[-1][2]['option'], 'plus_minus')
+
+    async def test_a_cold_room_forces_allow_even_without_a_plan_hour(self):
+        coordinator = _Coordinator({'heat_control_enabled': True, 'heat_grid_entity': 'select.sg',
+                                    'heat_min_room_entity': 'sensor.room', 'heat_min_room_c': 17},
+                                   {'solution': {'data': {}}})
+        coordinator.hass.states.set('sensor.room', '15.0')
+        control = HeatControl(coordinator)
+        await control._apply(control.config())
+        self.assertEqual(coordinator.hass.calls[-1][2]['option'], 'off')
 
     def test_plan_data_prefers_the_prediction_where_the_heat_plan_lives(self):
         self.assertEqual(plan_data({'prediction': {'data': {'y': 2}},

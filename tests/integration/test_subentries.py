@@ -401,7 +401,10 @@ class GlobalOptions(HomeAssistantCase):
         form = await flow.async_step_heat_control()
         fields = {str(key): value for key, value in form['data_schema'].schema.items()}
         self.assertEqual(set(fields), {'heat_control_enabled', 'heat_grid_entity', 'heat_allow_option',
-                                       'heat_lock_option', 'heat_floor_w'})
+                                       'heat_lock_option', 'heat_floor_w', 'heat_min_room_entity',
+                                       'heat_min_room_entity_alt', 'heat_min_room_c'})
         # The grid lock is a select entity, not a sensor: the picker must offer the select domain.
         self.assertEqual(fields['heat_grid_entity'].config['domain'], ['select'])
+        # The comfort guard reads room temperature sensors.
+        self.assertEqual(fields['heat_min_room_entity'].config['domain'], ['sensor'])
         self.assertIsInstance(fields['heat_control_enabled'].config.get('multiple', False), bool)

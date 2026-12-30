@@ -34,11 +34,29 @@ class HeatControl:
         """The entry's heat control settings; disabled and unconfigured by default."""
         entry = self.coordinator.entry
         options = {**entry.data, **entry.options}
+        rooms = [str(options.get(key) or '').strip()
+                 for key in ('heat_min_room_entity', 'heat_min_room_entity_alt')]
         return {'enabled': bool(options.get('heat_control_enabled')),
                 'entity': str(options.get('heat_grid_entity') or ''),
                 'allow': str(options.get('heat_allow_option') or 'off'),
                 'lock': str(options.get('heat_lock_option') or 'plus_minus'),
-                'floor': float(options.get('heat_floor_w', 50))}
+                'floor': float(options.get('heat_floor_w', 50)),
+                'min_room': [room for room in rooms if room],
+                'min_room_c': float(options.get('heat_min_room_c', 17))}
+
+    def _below_floor(self, config):
+        """True when the coldest configured room sensor is under the comfort floor; a sensor that
+        reads unavailable is ignored, so a dead sensor never blocks heating on its own."""
+        if not config['min_room'] or config['min_room_c'] <= 0:
+            return False
+        values = []
+        for entity in config['min_room']:
+            state = self.coordinator.hass.states.get(entity)
+            try:
+                values.append(float(state.state))
+            except (AttributeError, TypeError, ValueError):
+                continue
+        return bool(values) and min(values) < config['min_room_c']
 
     def schedule(self):
         """Read the plan and set the grid lock when the control is on and nothing is running."""
@@ -61,6 +79,9 @@ class HeatControl:
             _LOGGER.warning('Heat control could not read the EOS plan: %s', type(error).__name__)
             return
         want = should_heat(plan_data(solution), datetime.now(timezone.utc), config['floor'])
+        cold = self._below_floor(config)
+        if cold:
+            want = True
         if want is None:
             return
         option = config['allow'] if want else config['lock']
@@ -75,4 +96,5 @@ class HeatControl:
                             config['entity'], type(error).__name__)
             return
         self.last = option
-        _LOGGER.info('Heat control set the grid lock: run=%s option=%s', want, option)
+        _LOGGER.info('Heat control set the grid lock: run=%s option=%s comfort_floor=%s',
+                     want, option, cold)
