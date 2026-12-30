@@ -3315,6 +3315,17 @@
           "eos_timeout_s": "Tiempo de espera de respuesta de EOS (segundos, 3–60)"
         }
       },
+      "heat_control": {
+        "title": "Control de bomba de calor",
+        "description": "EOS fija el bloqueo de red de la bomba de calor según su plan. Desactivado hasta habilitarlo.",
+        "data": {
+          "heat_control_enabled": "Dejar que EOS controle el bloqueo de red",
+          "heat_grid_entity": "Selector smart-grid (bloqueo de red)",
+          "heat_allow_option": "Opción de permitir (la bomba puede funcionar)",
+          "heat_lock_option": "Opción de bloqueo (bloqueo de red)",
+          "heat_floor_w": "Media por debajo de la cual cuenta como “no funciona” (W)"
+        }
+      },
       "init": {
         "title": "Ajustes",
         "description": "Los equipos se configuran en la página de la integración.",
@@ -3325,7 +3336,8 @@
           "regulation": "Regulación (experto)",
           "history": "Historial (InfluxDB)",
           "language_timeout": "Idioma y espera (experto)",
-          "rerun_setup": "Volver a ejecutar la configuración"
+          "rerun_setup": "Volver a ejecutar la configuración",
+          "heat_control": "Control de bomba de calor"
         }
       },
       "site": {

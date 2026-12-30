@@ -3315,6 +3315,17 @@
           "eos_timeout_s": "Wartezeit auf EOS-Antworten (Sekunden, 3–60)"
         }
       },
+      "heat_control": {
+        "title": "Wärmepumpen-Steuerung",
+        "description": "EOS stellt die Netzsperre der Wärmepumpe nach ihrem Wärmepumpen-Plan. Aus, bis aktiviert.",
+        "data": {
+          "heat_control_enabled": "Netzsperre durch EOS steuern",
+          "heat_grid_entity": "Smart-Grid-Auswahl (Netzsperre)",
+          "heat_allow_option": "Option zum Freigeben (WP darf laufen)",
+          "heat_lock_option": "Option zum Sperren (Netzsperre)",
+          "heat_floor_w": "Ø-Leistung unter der als „kein Betrieb“ gilt (W)"
+        }
+      },
       "init": {
         "title": "Einstellungen",
         "description": "Geräte richtest du auf der Integrationsseite ein.",
@@ -3325,7 +3336,8 @@
           "regulation": "Regelung (Experte)",
           "history": "Verlauf (InfluxDB)",
           "language_timeout": "Sprache & Wartezeit (Experte)",
-          "rerun_setup": "Einrichtung erneut ausführen"
+          "rerun_setup": "Einrichtung erneut ausführen",
+          "heat_control": "Wärmepumpen-Steuerung"
         }
       },
       "site": {

@@ -3315,6 +3315,17 @@
           "eos_timeout_s": "EOS response timeout (seconds, 3–60)"
         }
       },
+      "heat_control": {
+        "title": "Heat pump control",
+        "description": "EOS sets the heat pump grid lock from its heat pump plan. Off until enabled.",
+        "data": {
+          "heat_control_enabled": "Let EOS drive the grid lock",
+          "heat_grid_entity": "Smart-grid select (grid lock)",
+          "heat_allow_option": "Allow option (heat pump may run)",
+          "heat_lock_option": "Lock option (grid lock)",
+          "heat_floor_w": "Average below this counts as not running (W)"
+        }
+      },
       "init": {
         "title": "Settings",
         "description": "Devices are set up on the integration page.",
@@ -3325,7 +3336,8 @@
           "regulation": "Control (expert)",
           "history": "History (InfluxDB)",
           "language_timeout": "Language & timeout (expert)",
-          "rerun_setup": "Run the setup again"
+          "rerun_setup": "Run the setup again",
+          "heat_control": "Heat pump control"
         }
       },
       "site": {

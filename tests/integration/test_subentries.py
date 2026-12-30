@@ -375,7 +375,8 @@ class GlobalOptions(HomeAssistantCase):
         flow.context = {'entry_id': self.entry.entry_id, 'language': 'de'}
         menu = await flow.async_step_init()
         self.assertEqual(menu['menu_options'], {
-            'connection': 'Verbindung', 'house_sensors': 'Messwerte des Hauses', 'grid_limits': 'Netz & Grenzen',
+            'connection': 'Verbindung', 'house_sensors': 'Messwerte des Hauses',
+            'heat_control': 'Wärmepumpen-Steuerung', 'grid_limits': 'Netz & Grenzen',
             'regulation': 'Regelung (Experte)', 'history': 'Verlauf (InfluxDB)',
             'language_timeout': 'Sprache & Wartezeit (Experte)', 'rerun_setup': 'Einrichtung erneut ausführen'})
         eos = {'devices': {'batteries': {'battery1': {}, 'keller': {}, 'bad id': {}}}}
@@ -391,3 +392,16 @@ class GlobalOptions(HomeAssistantCase):
         self.assertEqual(fields['battery_resource'].config['options'], [DEFAULTS['battery_resource']])
         form = await flow.async_step_language_timeout()
         self.assertEqual({str(key) for key in form['data_schema'].schema}, {'language', 'eos_timeout_s'})
+
+    async def test_the_heat_control_step_offers_the_grid_lock_fields(self):
+        from custom_components.eos_energiezentrale.config_flow import OptionsFlow
+        flow = OptionsFlow()
+        flow.hass, flow.handler = self.hass, self.entry.entry_id
+        flow.context = {'entry_id': self.entry.entry_id, 'language': 'de'}
+        form = await flow.async_step_heat_control()
+        fields = {str(key): value for key, value in form['data_schema'].schema.items()}
+        self.assertEqual(set(fields), {'heat_control_enabled', 'heat_grid_entity', 'heat_allow_option',
+                                       'heat_lock_option', 'heat_floor_w'})
+        # The grid lock is a select entity, not a sensor: the picker must offer the select domain.
+        self.assertEqual(fields['heat_grid_entity'].config['domain'], ['select'])
+        self.assertIsInstance(fields['heat_control_enabled'].config.get('multiple', False), bool)

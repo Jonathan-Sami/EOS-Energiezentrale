@@ -65,7 +65,8 @@ def schema_for(group, values, resources=None):
         if key.endswith("_entity"):
             field = (OptionalWeatherSelector(selector.EntitySelectorConfig(domain="weather"))
                      if key == 'weather_entity' else OptionalWeatherSelector(selector.EntitySelectorConfig(domain=['binary_sensor','sensor']))
-                     if key == 'backup_mode_entity' else OptionalWeatherSelector(selector.EntitySelectorConfig(domain="sensor")))
+                     if key == 'backup_mode_entity' else OptionalWeatherSelector(selector.EntitySelectorConfig(domain="select"))
+                     if key == 'heat_grid_entity' else OptionalWeatherSelector(selector.EntitySelectorConfig(domain="sensor")))
         elif isinstance(default, bool):
             field = selector.BooleanSelector()
         elif key == GRID_SIGN_OPTION:
@@ -659,6 +660,9 @@ class OptionsFlow(HouseCheckMixin, GuidedSetupMixin, config_entries.OptionsFlow)
 
     async def async_step_house_sensors(self, user_input=None):
         return await self._step("house_sensors", user_input)
+
+    async def async_step_heat_control(self, user_input=None):
+        return await self._step("heat_control", user_input)
 
     async def async_step_grid_limits(self, user_input=None):
         return await self._step("grid_limits", user_input)
