@@ -1,0 +1,77 @@
+"""Drive the heat pump grid lock from the EOS plan (the integration has no heat pump driver).
+
+EOS plans the heat pump hour by hour as ``heat-pump1_planned_electric_w``; when it wants the
+heat pump to run this hour the Luxtronik Smart-Grid select goes to its allow option, otherwise
+to its lock option — the same hard grid-lock signal Home Assistant's HEMS used. Off until
+enabled in the entry options; a plan without the current hour holds the last lock instead of
+guessing, so a dead EOS neither freezes the house nor ignores the plan.
+"""
+from datetime import datetime, timezone
+import logging
+
+from ..energy.eos.heat_control import should_heat
+
+_LOGGER = logging.getLogger(__name__)
+
+
+def plan_data(solution):
+    """The per-hour dict of a solution, from the native or the prediction part."""
+    for part in ('solution', 'prediction'):
+        data = ((solution or {}).get(part) or {}).get('data')
+        if isinstance(data, dict) and data:
+            return data
+    return {}
+
+
+class HeatControl:
+    def __init__(self, coordinator):
+        self.coordinator = coordinator
+        self.task = None
+        self.last = None
+
+    def config(self):
+        """The entry's heat control settings; disabled and unconfigured by default."""
+        entry = self.coordinator.entry
+        options = {**entry.data, **entry.options}
+        return {'enabled': bool(options.get('heat_control_enabled')),
+                'entity': str(options.get('heat_grid_entity') or ''),
+                'allow': str(options.get('heat_allow_option') or 'off'),
+                'lock': str(options.get('heat_lock_option') or 'plus_minus'),
+                'floor': float(options.get('heat_floor_w', 50))}
+
+    def schedule(self):
+        """Read the plan and set the grid lock when the control is on and nothing is running."""
+        config = self.config()
+        if not config['enabled'] or not config['entity']:
+            return
+        if self.task is not None and not self.task.done():
+            return
+        self.task = self.coordinator.hass.async_create_background_task(
+            self._apply(config), 'EOS heat control')
+
+    async def _apply(self, config):
+        if not config['enabled'] or not config['entity']:
+            return
+        coordinator = self.coordinator
+        eos = coordinator.app.config.eos
+        try:
+            solution = await coordinator.hass.async_add_executor_job(eos.solution)
+        except Exception as error:
+            _LOGGER.warning('Heat control could not read the EOS plan: %s', type(error).__name__)
+            return
+        want = should_heat(plan_data(solution), datetime.now(timezone.utc), config['floor'])
+        if want is None:
+            return
+        option = config['allow'] if want else config['lock']
+        if option == self.last:
+            return
+        try:
+            await coordinator.hass.services.async_call(
+                'select', 'select_option', {'entity_id': config['entity'], 'option': option},
+                blocking=True)
+        except Exception as error:
+            _LOGGER.warning('Heat control could not set the grid lock on %s: %s',
+                            config['entity'], type(error).__name__)
+            return
+        self.last = option
+        _LOGGER.info('Heat control set the grid lock: run=%s option=%s', want, option)
