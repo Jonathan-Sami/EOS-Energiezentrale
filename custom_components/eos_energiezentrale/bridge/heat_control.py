@@ -62,8 +62,14 @@ class HeatControl:
 
     def _local_now(self):
         """Wall-clock now in the plant's own timezone (falls back to system local time)."""
-        tz = getattr(getattr(self.coordinator.hass, 'config', None), 'time_zone', None)
-        return datetime.now(tz) if tz else datetime.now().astimezone()
+        tz_name = getattr(getattr(self.coordinator.hass, 'config', None), 'time_zone', None)
+        if tz_name:
+            try:
+                from zoneinfo import ZoneInfo
+                return datetime.now(ZoneInfo(str(tz_name)))
+            except Exception:
+                pass
+        return datetime.now().astimezone()
 
     def _in_force_window(self, config, now):
         """True when the wall-clock time is inside the forced heating window (independent of the

@@ -167,6 +167,14 @@ class HeatControlServiceCase(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(self._window('', ''))
         self.assertFalse(self._window('00:00', '00:00'))
 
+    def test_local_now_accepts_string_timezone(self):
+        # hass.config.time_zone is a string name, not a tzinfo — _local_now must handle it.
+        from types import SimpleNamespace
+        coordinator = _Coordinator({}, _solution(0))
+        coordinator.hass.config = SimpleNamespace(time_zone='Europe/Berlin')
+        now = HeatControl(coordinator)._local_now()
+        self.assertIsNotNone(now.tzinfo)
+
     async def test_force_window_heats_even_when_the_plan_locks(self):
         coordinator = _Coordinator({'heat_control_enabled': True, 'heat_grid_entity': 'select.sg',
                                     'heat_lock_option': 'plus_minus',
