@@ -3438,7 +3438,9 @@
           "heat_floor_w": "Average below this counts as not running (W)",
           "heat_min_room_entity": "Room temperature (comfort guard, optional)",
           "heat_min_room_entity_alt": "Second room temperature (optional)",
-          "heat_min_room_c": "Heat anyway below this room temperature (°C)"
+          "heat_min_room_c": "Heat anyway below this room temperature (°C)",
+          "heat_force_start": "Force heating from (HH:MM, optional)",
+          "heat_force_end": "Force heating until (HH:MM, optional)"
         }
       },
       "init": {

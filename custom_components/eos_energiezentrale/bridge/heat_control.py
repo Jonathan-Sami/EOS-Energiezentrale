@@ -42,7 +42,9 @@ class HeatControl:
                 'lock': str(options.get('heat_lock_option') or 'plus_minus'),
                 'floor': float(options.get('heat_floor_w', 50)),
                 'min_room': [room for room in rooms if room],
-                'min_room_c': float(options.get('heat_min_room_c', 17))}
+                'min_room_c': float(options.get('heat_min_room_c', 17)),
+                'force_start': str(options.get('heat_force_start') or '').strip(),
+                'force_end': str(options.get('heat_force_end') or '').strip()}
 
     def _below_floor(self, config):
         """True when the coldest configured room sensor is under the comfort floor; a sensor that
@@ -57,6 +59,28 @@ class HeatControl:
             except (AttributeError, TypeError, ValueError):
                 continue
         return bool(values) and min(values) < config['min_room_c']
+
+    def _local_now(self):
+        """Wall-clock now in the plant's own timezone (falls back to system local time)."""
+        tz = getattr(getattr(self.coordinator.hass, 'config', None), 'time_zone', None)
+        return datetime.now(tz) if tz else datetime.now().astimezone()
+
+    def _in_force_window(self, config, now):
+        """True when the wall-clock time is inside the forced heating window (independent of the
+        plan); a window that starts after its end wraps past midnight, e.g. 22:00-06:00."""
+        start, end = config['force_start'], config['force_end']
+        if not start or not end or start == end:
+            return False
+        try:
+            sh, sm = (int(part) for part in start.split(':')[:2])
+            eh, em = (int(part) for part in end.split(':')[:2])
+        except ValueError:
+            return False
+        now_min = now.hour * 60 + now.minute
+        start_min, end_min = sh * 60 + sm, eh * 60 + em
+        if start_min <= end_min:
+            return start_min <= now_min < end_min
+        return now_min >= start_min or now_min < end_min
 
     def schedule(self):
         """Read the plan and set the grid lock when the control is on and nothing is running."""
@@ -80,7 +104,8 @@ class HeatControl:
             return
         want = should_heat(plan_data(solution), datetime.now(timezone.utc), config['floor'])
         cold = self._below_floor(config)
-        if cold:
+        forced = self._in_force_window(config, self._local_now())
+        if cold or forced:
             want = True
         if want is None:
             return
@@ -96,5 +121,5 @@ class HeatControl:
                             config['entity'], type(error).__name__)
             return
         self.last = option
-        _LOGGER.info('Heat control set the grid lock: run=%s option=%s comfort_floor=%s',
-                     want, option, cold)
+        _LOGGER.info('Heat control set the grid lock: run=%s option=%s comfort_floor=%s forced=%s',
+                     want, option, cold, forced)

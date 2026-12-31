@@ -49,7 +49,7 @@ class OptionalWeatherSelector(selector.EntitySelector):
 
 # Optional fields besides the sensors: a cleared one is missing in the answer of the form and means empty.
 CLEARABLE = ('weather_entity', 'backup_mode_entity', 'influx_url', 'influx_user', 'influx_password_env',
-             'heat_min_room_entity', 'heat_min_room_entity_alt')
+             'heat_min_room_entity', 'heat_min_room_entity_alt', 'heat_force_start', 'heat_force_end')
 
 
 def schema_for(group, values, resources=None):

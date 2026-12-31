@@ -3438,7 +3438,9 @@
           "heat_floor_w": "Media por debajo de la cual cuenta como “no funciona” (W)",
           "heat_min_room_entity": "Temperatura de la habitación (límite de confort, opcional)",
           "heat_min_room_entity_alt": "Segunda temperatura de la habitación (opcional)",
-          "heat_min_room_c": "Calentar por debajo de esta temperatura (°C)"
+          "heat_min_room_c": "Calentar por debajo de esta temperatura (°C)",
+          "heat_force_start": "Forzar calefacción desde (HH:MM, opcional)",
+          "heat_force_end": "Forzar calefacción hasta (HH:MM, opcional)"
         }
       },
       "init": {

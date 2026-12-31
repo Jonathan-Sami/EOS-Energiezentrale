@@ -3438,7 +3438,9 @@
           "heat_floor_w": "Ø-Leistung unter der als „kein Betrieb“ gilt (W)",
           "heat_min_room_entity": "Raumtemperatur (Komfortgrenze, optional)",
           "heat_min_room_entity_alt": "Zweite Raumtemperatur (optional)",
-          "heat_min_room_c": "Heizen unter dieser Raumtemperatur (°C)"
+          "heat_min_room_c": "Heizen unter dieser Raumtemperatur (°C)",
+          "heat_force_start": "Heizen erzwingen ab (HH:MM, optional)",
+          "heat_force_end": "Heizen erzwingen bis (HH:MM, optional)"
         }
       },
       "init": {

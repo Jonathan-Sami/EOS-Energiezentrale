@@ -139,3 +139,48 @@ class HeatControlServiceCase(unittest.IsolatedAsyncioTestCase):
                                     'solution': {'data': {'x': 1}}}), {'y': 2})
         self.assertEqual(plan_data({'solution': {'data': {'x': 1}}}), {'x': 1})
         self.assertEqual(plan_data({}), {})
+
+    def _window(self, start, end):
+        return HeatControl(_Coordinator({}, {}))._in_force_window(
+            {'force_start': start, 'force_end': end}, datetime(2026, 1, 1, self.h, self.m))
+
+    def test_force_window_inside_outside_and_boundaries(self):
+        self.h, self.m = 3, 0
+        self.assertTrue(self._window('00:00', '06:00'))          # 03:00 inside
+        self.h, self.m = 12, 0
+        self.assertFalse(self._window('00:00', '06:00'))         # 12:00 outside
+        self.h, self.m = 6, 0
+        self.assertFalse(self._window('00:00', '06:00'))         # end is exclusive
+        self.h, self.m = 5, 59
+        self.assertTrue(self._window('00:00', '06:00'))          # last minute inside
+
+    def test_force_window_wraps_past_midnight(self):
+        self.h, self.m = 23, 30
+        self.assertTrue(self._window('22:00', '06:00'))          # evening of the window
+        self.h, self.m = 2, 0
+        self.assertTrue(self._window('22:00', '06:00'))          # morning of the window
+        self.h, self.m = 12, 0
+        self.assertFalse(self._window('22:00', '06:00'))         # midday outside
+
+    def test_force_window_disabled_when_empty_or_equal(self):
+        self.h, self.m = 3, 0
+        self.assertFalse(self._window('', ''))
+        self.assertFalse(self._window('00:00', '00:00'))
+
+    async def test_force_window_heats_even_when_the_plan_locks(self):
+        coordinator = _Coordinator({'heat_control_enabled': True, 'heat_grid_entity': 'select.sg',
+                                    'heat_lock_option': 'plus_minus',
+                                    'heat_force_start': '00:00', 'heat_force_end': '06:00'}, _solution(0))
+        control = HeatControl(coordinator)
+        control._local_now = lambda: datetime(2026, 1, 1, 3, 0)
+        await control._apply(control.config())
+        self.assertEqual(coordinator.hass.calls[-1][2]['option'], 'off')
+
+    async def test_outside_the_force_window_the_plan_locks_again(self):
+        coordinator = _Coordinator({'heat_control_enabled': True, 'heat_grid_entity': 'select.sg',
+                                    'heat_lock_option': 'plus_minus',
+                                    'heat_force_start': '00:00', 'heat_force_end': '06:00'}, _solution(0))
+        control = HeatControl(coordinator)
+        control._local_now = lambda: datetime(2026, 1, 1, 12, 0)
+        await control._apply(control.config())
+        self.assertEqual(coordinator.hass.calls[-1][2]['option'], 'plus_minus')
